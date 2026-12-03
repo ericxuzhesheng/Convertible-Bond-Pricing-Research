@@ -586,6 +586,7 @@ ts_code,ann_date,is_call,available_at,source,vintage,fetched_at
 127101.SZ,2025-08-08,announced_redemption,,https://data.eastmoney.com/kzz/detail/127101.html,provider_history_unverified,2026-09-12T13:51:30.063725+08:00
 127106.SZ,2025-07-08,announced_redemption,,https://data.eastmoney.com/kzz/detail/127106.html,provider_history_unverified,2026-09-12T13:51:30.063725+08:00
 127107.SZ,2025-09-09,announced_redemption,,https://data.eastmoney.com/kzz/detail/127107.html,provider_history_unverified,2026-09-12T13:51:30.063725+08:00
+127110.SZ,2026-12-02,announced_redemption,2026-12-03T12:40:26.726717+08:00,https://data.eastmoney.com/kzz/detail/127110.html,observed_increment,2026-12-03T12:40:26.726717+08:00
 128001.SZ,2014-10-16,announced_redemption,,https://data.eastmoney.com/kzz/detail/128001.html,provider_history_unverified,2026-09-12T13:51:30.063725+08:00
 128002.SZ,2015-04-29,announced_redemption,,https://data.eastmoney.com/kzz/detail/128002.html,provider_history_unverified,2026-09-12T13:51:30.063725+08:00
 128003.SZ,2014-10-28,announced_redemption,,https://data.eastmoney.com/kzz/detail/128003.html,provider_history_unverified,2026-09-12T13:51:30.063725+08:00

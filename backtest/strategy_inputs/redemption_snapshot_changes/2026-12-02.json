@@ -1,0 +1,49 @@
+{
+  "source": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "cutoff": "2026-12-02",
+  "observed_at": "2026-12-03T12:40:26.726717+08:00",
+  "previous_cutoff": "2026-11-27",
+  "previous_observed_at": "2026-11-27T18:25:54.362865+08:00",
+  "changes": [
+    {
+      "ts_code": "127027.SZ",
+      "previous": {
+        "SECURITY_CODE": "127027",
+        "SECUCODE": "127027.SZ",
+        "SECURITY_NAME_ABBR": "能化转债",
+        "NOTICE_DATE_SH": "2026-11-05 00:00:00",
+        "RECORD_DATE_SH": "2026-12-09 00:00:00",
+        "EXECUTE_PRICE_SH": 110.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "127027",
+        "SECUCODE": "127027.SZ",
+        "SECURITY_NAME_ABBR": "能化转债",
+        "NOTICE_DATE_SH": "2026-11-05 00:00:00",
+        "RECORD_DATE_SH": "2026-12-09 00:00:00",
+        "EXECUTE_PRICE_SH": 110.0,
+        "EXECUTE_START_DATESH": "2026-12-10 00:00:00",
+        "DELIST_DATE": "2026-12-10 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "127110.SZ",
+      "previous": null,
+      "current": {
+        "SECURITY_CODE": "127110",
+        "SECUCODE": "127110.SZ",
+        "SECURITY_NAME_ABBR": "广核转债",
+        "NOTICE_DATE_SH": "2026-12-02 00:00:00",
+        "RECORD_DATE_SH": "2026-12-28 00:00:00",
+        "EXECUTE_PRICE_SH": 100.19,
+        "EXECUTE_START_DATESH": "2026-12-29 00:00:00",
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      }
+    }
+  ]
+}
