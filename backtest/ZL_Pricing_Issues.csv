@@ -501,3 +501,5 @@ date,code,reason
 2026-11-20,128044.SZ,missing or invalid observed inputs: volatility
 2026-11-27,127033.SZ,missing or invalid observed inputs: floor
 2026-11-27,128044.SZ,"missing or invalid observed inputs: parity, floor, volatility"
+2026-12-04,113681.SH,missing or invalid observed inputs: parity
+2026-12-04,128044.SZ,"missing or invalid observed inputs: parity, floor, volatility"

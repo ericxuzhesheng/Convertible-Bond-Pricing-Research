@@ -2,7 +2,7 @@ week,signal_date,status,selected
 2026-01-02,2025-12-31,historical_research,0
 2026-01-09,2026-01-09,historical_research,0
 2026-01-16,2026-01-16,historical_research,0
-2026-01-23,2026-01-23,historical_research,2
+2026-01-23,2026-01-23,historical_research,1
 2026-01-30,2026-01-30,historical_research,1
 2026-02-06,2026-02-06,historical_research,1
 2026-02-13,2026-02-13,historical_research,0
@@ -15,7 +15,7 @@ week,signal_date,status,selected
 2026-04-03,2026-04-03,historical_research,0
 2026-04-10,2026-04-10,historical_research,0
 2026-04-17,2026-04-17,historical_research,1
-2026-04-24,2026-04-24,historical_research,1
+2026-04-24,2026-04-24,historical_research,0
 2026-05-01,2026-04-30,historical_research,0
 2026-05-08,2026-05-08,historical_research,0
 2026-05-15,2026-05-15,historical_research,1
@@ -47,3 +47,4 @@ week,signal_date,status,selected
 2026-11-13,2026-11-13,historical_research,4
 2026-11-20,2026-11-20,historical_research,12
 2026-11-27,2026-11-27,historical_research,6
+2026-12-04,2026-12-04,historical_research,6

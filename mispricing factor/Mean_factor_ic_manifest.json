@@ -1,9 +1,9 @@
 {
   "model": "Mean",
   "methodology_version": 1,
-  "last_rebalance_date": "2026-10-30",
-  "last_return_date": "2026-11-27",
-  "history_sha256": "561de1617ed281125aa7a61e6e40d18236ff9691e1f3f9b7ec23878980d46519",
+  "last_rebalance_date": "2026-11-27",
+  "last_return_date": "2026-12-04",
+  "history_sha256": "c01586dd617f1e0f88101b2d8ed47f748a5831b807dbbdedafe51e4dd9aa6884",
   "historical_columns": [
     "110030.SH",
     "110031.SH",
@@ -103,6 +103,7 @@
     "111024.SH",
     "111025.SH",
     "111026.SH",
+    "111027.SH",
     "113008.SH",
     "113009.SH",
     "113010.SH",
@@ -996,5 +997,5 @@
     "128144.SZ",
     "128145.SZ"
   ],
-  "historical_input_fingerprint": "459768276eb3788fc8a7c09d20c65656eb0eb9bb43d777ae54eae1f81c8f34fa"
+  "historical_input_fingerprint": "65d121b095751391c1f852675d0b9d26d12fb09dd26a133eaf564a67b3b17b01"
 }

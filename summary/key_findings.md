@@ -3,14 +3,14 @@
 <!-- four-model-summary:start -->
 ## 四模型均价研究 | Four-Model Mean
 
-定价共同样本覆盖 2019-01-04 至 2026-11-27 的 405 周，共 150,317 个券日。BS、ZL、LSM 和 CCB 各占 25%，均价相对市场的 MAE 为 10.90 元，RMSE 为 30.15 元。
+定价共同样本覆盖 2019-01-04 至 2026-12-04 的 406 周，共 150,628 个券日。BS、ZL、LSM 和 CCB 各占 25%，均价相对市场的 MAE 为 10.91 元，RMSE 为 30.16 元。
 
-The four-model arithmetic mean uses the same 150,317 observations over 405 weeks. The table reports daily-accounted research results.
+The four-model arithmetic mean uses the same 150,628 observations over 406 weeks. The table reports daily-accounted research results.
 
 | 组合 / Portfolio | 年化研究收益 / Annualized estimate | 夏普 / Sharpe | 最大回撤 / Max drawdown |
 |---|---|---|---|
-| long_only | 16.27% | 1.27 | -17.57% |
-| long_short | 12.67% | 1.27 | -12.09% |
+| long_only | 15.93% | 1.25 | -17.15% |
+| long_short | 12.40% | 1.25 | -12.12% |
 
 周度研究使用下一交易日开盘复核和交易成本，历史付息与理论空头券源仍有缺口。 [定价、因子及策略结果](../README.md)
 <!-- four-model-summary:end -->

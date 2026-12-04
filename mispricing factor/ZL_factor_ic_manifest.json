@@ -1,9 +1,9 @@
 {
   "model": "ZL",
   "methodology_version": 1,
-  "last_rebalance_date": "2026-10-30",
-  "last_return_date": "2026-11-27",
-  "history_sha256": "4f1f36b96f2745b49eebcdf58140c9332a6562e4a277881fd272c3becfeaebac",
+  "last_rebalance_date": "2026-11-27",
+  "last_return_date": "2026-12-04",
+  "history_sha256": "e2ae0fa2b27bed3dd98342fd389f22f6f7101d77534b767e062bc5ccbe77fb22",
   "historical_columns": [
     "110030.SH",
     "110031.SH",
@@ -103,6 +103,7 @@
     "111024.SH",
     "111025.SH",
     "111026.SH",
+    "111027.SH",
     "113008.SH",
     "113009.SH",
     "113010.SH",
@@ -996,5 +997,5 @@
     "128144.SZ",
     "128145.SZ"
   ],
-  "historical_input_fingerprint": "c9204073e9d4ec3e000639cd6ca59ed534d4b5895dfc74e9e6325a0460f53cdb"
+  "historical_input_fingerprint": "12cabd686f877ea98de06515046dee4a42b27d19b7a670800cf2356bf1cd0ccf"
 }

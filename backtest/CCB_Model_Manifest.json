@@ -407,10 +407,11 @@
     "2026-11-06",
     "2026-11-13",
     "2026-11-20",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-12-04"
   ],
-  "input_cutoff": "2026-11-27",
-  "input_fingerprint": "a959abf0d33dd2405d60b948bfbc6104f6d58115b909392cfb82e19a5f2851b5",
+  "input_cutoff": "2026-12-04",
+  "input_fingerprint": "7785fea17af92b103f9814728e9cae2c905957320ad17af15d782d5431738234",
   "model_parameters": {
     "model": "CCB",
     "implementation": "ccb-observed-curve-waivers-v1",
@@ -422,16 +423,16 @@
     "quote_basis": "full-price",
     "dividend_yield": 0.0
   },
-  "output_sha256": "a1adc165de32654579abb76d4192f735caaa0b0aa859dc2d6ce06e4a927460a0",
+  "output_sha256": "a257b28eacda8c01600ec0b9065b27104c01edfd79a10f0c3ede0b68cf8f5297",
   "artifact_sha256": {
-    "CCB_Model_Prices.csv": "c45ad38c41443d70cdfa6c47cd95526c499b4bba85e88b6b76c0971c3257bd27",
-    "CCB_Market_Prices.csv": "7a12c74258e66b9e4f722a8011b39b263741548d2ccb1f56ec5f209d0f5e5886",
-    "CCB_Model_Deviation_Abs.csv": "9772848f94079247e08f071d361fa76ea3d9c85026c44af1ef4499b45af6fea5",
-    "CCB_Model_Deviation_Pct.csv": "b331ad9964381064de0e202c76b3c08b7b78584ca1085cb98a44d39e2332151e",
-    "CCB_Monte_Carlo_SE.csv": "b3a95fd491c182dcaa051ec344f560775e043be06e46871dbe1eb3c709523c16",
-    "CCB_Implied_Credit_Spread.csv": "a630321c7e30b254ba02d77093e19d2a086389b653264b21cbf15ad21e70fe14",
-    "CCB_Pricing_Coverage.csv": "8ed45926e257bbf9ad726331162a7d7170cd5f5c2b60cd1af69a3d9a5d7f81e7",
-    "CCB_Pricing_Issues.csv": "a596547a3b4cecf766d2a9a52433a4e69a71b88902232b4a1f3e8d86c3b24467"
+    "CCB_Model_Prices.csv": "b9a956a61c78aaf8b99e151a11da3a5b19f96a8dc2d8eedd4fca361284f14f4b",
+    "CCB_Market_Prices.csv": "b4e1cd9099388760192613db7fe6dc937bfde5199b845e715396dee7e6e938be",
+    "CCB_Model_Deviation_Abs.csv": "f0243220194e07229032b320f77abfeddf69fb1e3e819abc82a1b699f219a1b0",
+    "CCB_Model_Deviation_Pct.csv": "02daf20a35f6d7302b5f97b886e65089b678dc0bdba3feadbc7dca4d452050c1",
+    "CCB_Monte_Carlo_SE.csv": "cc11d40077a94d1c1b46e4d057416a2d6485ccbdf5306c99dbc43e6f140e43f3",
+    "CCB_Implied_Credit_Spread.csv": "34afd44dcb5bbccb9b0f29be2640b5b41f2bdef46721ca8e195dabaf1bd7f9d4",
+    "CCB_Pricing_Coverage.csv": "8cd71074875e2382bbd9e5bb1a8c5fec8bf06fe0c3eb3fc1cabb5638df9902f5",
+    "CCB_Pricing_Issues.csv": "b8d929b07712c0ef9fa69628f2bb4a5797ac5cd6f82d9c160a71d9b150d183b4"
   },
   "limitations": [
     "Continuous call barrier after verified non-call protection, with a one-month minimum.",

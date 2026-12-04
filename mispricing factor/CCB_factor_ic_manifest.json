@@ -1,9 +1,9 @@
 {
   "model": "CCB",
   "methodology_version": 1,
-  "last_rebalance_date": "2026-10-30",
-  "last_return_date": "2026-11-27",
-  "history_sha256": "863a3c2e4187ee9c45cf48e2c758a787b2d46a0437d49382bdf126b782a3c398",
+  "last_rebalance_date": "2026-11-27",
+  "last_return_date": "2026-12-04",
+  "history_sha256": "4a2f40091b675ed9f3c019dacc750a057d38f5e5a09b9b8ec99a70517ee8afd9",
   "historical_columns": [
     "110030.SH",
     "110031.SH",
@@ -103,6 +103,7 @@
     "111024.SH",
     "111025.SH",
     "111026.SH",
+    "111027.SH",
     "113008.SH",
     "113009.SH",
     "113010.SH",
@@ -996,5 +997,5 @@
     "128144.SZ",
     "128145.SZ"
   ],
-  "historical_input_fingerprint": "06ecc9614c1973afc904998fb92ec7f815cf25564803d35481c287d01fbd76b7"
+  "historical_input_fingerprint": "b5ea1c0d68fba5ba97247723dbbdd77d52a306a64a53d09dcb427b54231b19f5"
 }
