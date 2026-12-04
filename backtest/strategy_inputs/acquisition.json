@@ -7,8 +7,8 @@
   "status": "complete",
   "failures": [],
   "research_limitations": [
-    "cb_call: 抱歉，您没有接口(cb_call)访问权限，权限的具体详情访问：https://tushare.pro/document/1?doc_id=108。",
-    "Coupon rate periods alone do not verify record/ex/payment dates; total return needs verified cashflow_events.csv"
+    "Coupon rate periods alone do not verify record/ex/payment dates; total return needs verified cashflow_events.csv",
+    "The Jisilu live redemption snapshot was retrieved after market close on 2026-12-04 and represents the source at its recorded retrieval time."
   ],
   "financial_vintage": "Initial historical records are not original-release vintages"
 }
