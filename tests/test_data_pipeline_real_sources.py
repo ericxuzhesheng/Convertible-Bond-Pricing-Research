@@ -496,9 +496,11 @@ def test_resolved_weekly_end_is_validated_after_data_ready_cutoff() -> None:
     assert cutoff == pd.Timestamp("2026-07-24 16:00:00")
 
 
-def test_cb_daily_treats_nonpositive_close_as_missing(
+@pytest.mark.parametrize('field', ['close', 'amount'])
+def test_cb_daily_requires_positive_close_and_turnover(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
+    field: str,
 ) -> None:
     monkeypatch.setattr(data_pipeline.time, "sleep", lambda _: None)
     monkeypatch.setattr(
@@ -507,17 +509,35 @@ def test_cb_daily_treats_nonpositive_close_as_missing(
         str(tmp_path / "cb_daily_checkpoint"),
     )
 
-    class ZeroClosePro(FakePro):
+    class InactiveBondPro(FakePro):
         def cb_daily(self, **kwargs):
             frame = super().cb_daily(**kwargs)
-            frame["close"] = 0.0
+            if kwargs['trade_date'] == '20240102':
+                frame[field] = 0.0
             return frame
 
     result = data_pipeline.fetch_cb_daily(
-        ZeroClosePro(), "20240101", "20240103"
+        InactiveBondPro(), "20240101", "20240103"
     )
 
-    assert result["price"].isna().all().all()
+    prices = result['price']['123001.SZ'].reindex(pd.to_datetime(['2024-01-02', '2024-01-03']))
+    assert pd.isna(prices.iloc[0])
+    assert prices.iloc[1] == 101.0
+
+
+def test_market_price_retry_clears_only_unverified_no_trade_closes(tmp_path):
+    dates = pd.to_datetime(['2026-11-27', '2026-12-04'])
+    existing = pd.DataFrame({'A': [100., 100.], 'B': [101., 102.]}, index=dates)
+    fresh = pd.DataFrame({'A': [np.nan, np.nan], 'B': [np.nan, 103.]}, index=dates)
+    amount = pd.DataFrame({'A': [0., 0.], 'B': [np.nan, 200.]}, index=dates)
+    (tmp_path/'CCB_Model_Manifest.json').write_text('{"input_cutoff":"2026-11-27"}')
+    result = data_pipeline._merge_market_prices(
+        existing, fresh, amount, bond_codes=existing.columns,
+        verified_through=data_pipeline.latest_verified_cutoff(tmp_path),
+    )
+    pd.testing.assert_series_equal(result.iloc[0], existing.iloc[0])
+    assert pd.isna(result.at[dates[1], 'A'])
+    assert result.at[dates[1], 'B'] == 103.
 
 
 def test_cb_daily_resumes_from_completed_checkpoint_batches(

@@ -10,7 +10,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import datetime
+import json
 from os import PathLike
+from pathlib import Path
 from typing import Iterable, Sequence
 from zoneinfo import ZoneInfo
 
@@ -28,6 +30,23 @@ ZL_MIN_COVERAGE_ENFORCED_FROM = pd.Timestamp("2021-01-01")
 
 class DataContractError(RuntimeError):
     """Raised when point-in-time market data is unavailable or inconsistent."""
+
+
+def latest_verified_cutoff(directory):
+    manifests = [Path(directory)/f'{model}_Model_Manifest.json' for model in ('BS', 'ZL', 'LSM', 'CCB')]
+    dates = [pd.Timestamp(json.loads(path.read_text(encoding='utf-8'))['input_cutoff'])
+             for path in manifests if path.exists()]
+    return max(dates, default=None)
+
+
+def validate_traded_quotes(prices, amount_path):
+    amounts = pd.read_csv(amount_path, index_col=0, parse_dates=True).reindex_like(prices)
+    invalid = prices.gt(0) & ~(amounts.gt(0) & np.isfinite(amounts))
+    rows, columns = np.nonzero(invalid.to_numpy())
+    if len(rows):
+        date = prices.index[rows[0]].date()
+        code = prices.columns[columns[0]]
+        raise DataContractError(f'{date} {code}: market close has no confirmed positive turnover')
 
 
 @dataclass(frozen=True)

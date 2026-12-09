@@ -6,13 +6,14 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 
 import numpy as np
 import pandas as pd
 
-from market_data_contracts import DataContractError
+from market_data_contracts import DataContractError, validate_traded_quotes
 from pricing_backtest import BASE, LEGACY_MODELS, implementation_for, paths_for, validate_outputs, write_outputs
 from pricing_inputs import PricingInputs
 
@@ -118,6 +119,36 @@ def seed(data, dates, columns):
     return frames, issues.to_dict('records')
 
 
+def publish_outputs(stage, output):
+    files = paths_for(output, 'CCB')
+    backup = stage/'previous'
+    backup.mkdir()
+    previous = {}
+    for key, target in files.items():
+        if target.exists():
+            previous[key] = backup/target.name
+            shutil.copy2(target, previous[key])
+
+    installed = []
+    try:
+        for key, source in paths_for(stage, 'CCB').items():
+            os.replace(source, files[key])
+            installed.append(key)
+        manifest = validate_outputs('CCB', output)
+    except BaseException:
+        for key in reversed(installed):
+            if key in previous:
+                os.replace(previous[key], files[key])
+            else:
+                files[key].unlink()
+        raise
+
+    for saved in previous.values():
+        saved.unlink()
+    backup.rmdir()
+    return manifest
+
+
 def update(*, initialize=False, workers=4, output=BASE):
     peers = {model: validate_outputs(model, BASE) for model in LEGACY_MODELS}
     cutoff = min(m['input_cutoff'] for m in peers.values())
@@ -143,6 +174,7 @@ def update(*, initialize=False, workers=4, output=BASE):
         if not len(pending):
             print(f'CCB: no new weekly dates through {cutoff}', flush=True)
             return previous
+        validate_traded_quotes(data.market.loc[pending], BASE/'cb_amount_cache.csv')
         refresh_notices(cutoff)
         data = CCBInputs(BASE)
         validate_outputs('CCB', output, data)
@@ -179,13 +211,16 @@ def update(*, initialize=False, workers=4, output=BASE):
         raise DataContractError('CCB prices, quotes and exclusions do not reconcile')
     coverage = [{'date': str(day.date()), 'market_count': int(quoted[day]), 'priced_count': int(priced[day]),
                  'coverage': float(priced[day]/quoted[day])} for day in dates]
-    logs = BASE/'logs'
+    logs = output/'logs'
     logs.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='ccb_publish_', dir=logs) as folder:
-        stage = Path(folder)
-        manifest = write_outputs('CCB', data, stage, PARAMETERS, frames, coverage, issues, limitations=LIMITATIONS)
-        for key, source in paths_for(stage, 'CCB').items():
-            os.replace(source, files[key])
+    stage = Path(tempfile.mkdtemp(prefix='ccb_publish_', dir=logs))
+    try:
+        write_outputs('CCB', data, stage, PARAMETERS, frames, coverage, issues, limitations=LIMITATIONS)
+        manifest = publish_outputs(stage, output)
+    except BaseException:
+        print(f'CCB publication staging retained at {stage}', file=sys.stderr, flush=True)
+        raise
+    stage.rmdir()
     print(f'CCB verified through {cutoff}: {int(priced.sum()):,} prices across {len(dates)} weeks', flush=True)
     return manifest
 

@@ -63,6 +63,7 @@ from market_data_contracts import (
     build_point_in_time_rating_matrix,
     extract_clause_terms,
     interpolate_observed_yield_curve,
+    latest_verified_cutoff,
     parse_coupon_schedule,
     select_completed_weekly_dates,
     validate_balance_wan_units,
@@ -218,6 +219,18 @@ def _merge_bond_wide(
 
     merged = _merge_wide(existing, new)
     return merged.loc[:, merged.columns.isin(bond_codes)]
+
+
+def _merge_market_prices(existing, new, reported_amount, *, bond_codes, verified_through):
+    merged = _merge_bond_wide(existing, new, bond_codes=bond_codes)
+    dates = merged.index.intersection(reported_amount.index)
+    if verified_through is not None:
+        dates = dates[dates > verified_through]
+    amounts = reported_amount.reindex(index=dates, columns=merged.columns)
+    # An explicit no-trade record must clear a close cached by an earlier attempt.
+    untraded = amounts.notna() & ~(amounts.gt(0) & np.isfinite(amounts))
+    merged.loc[dates] = merged.loc[dates].mask(untraded)
+    return merged
 
 
 def filter_exchangeable_bonds(cb_basic: pd.DataFrame) -> pd.DataFrame:
@@ -552,8 +565,9 @@ def fetch_cb_daily(pro, start: str, end: str) -> dict:
         w.columns.name = None
         return w
 
-    price  = _pivot('close')
     amount = _pivot('amount')
+    # Suspended or delisted bonds can have a carried close with no trades.
+    price = _pivot('close').where(amount.gt(0) & np.isfinite(amount))
     convert_value = _pivot('cb_value')
     provider_bond_value = _pivot('bond_value')
     _remove_cb_daily_checkpoints(checkpoint_dir)
@@ -1555,19 +1569,21 @@ def run_pipeline(
         )
         cb_basic.to_csv(OUT_BASIC, index=False)
         print(f"   已保存: {OUT_BASIC}  ({len(cb_basic)} 条)")
+    amount_new = daily['amount']
     df_price = (
         df_price_new
         if rebuild_all
-        else _merge_bond_wide(
+        else _merge_market_prices(
             _load_existing(OUT_PRICE),
             df_price_new,
+            amount_new,
             bond_codes=bond_codes,
+            verified_through=latest_verified_cutoff(OUT_DIR),
         )
     )
     df_price = df_price.where(df_price > 0)
     df_price.to_csv(OUT_PRICE)
 
-    amount_new = daily['amount']
     amount = (
         amount_new
         if rebuild_all

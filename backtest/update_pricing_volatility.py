@@ -2,12 +2,12 @@
 from __future__ import annotations
 import argparse
 import io
-import json
 from pathlib import Path
 import sys
 import time
 import pandas as pd
-from market_data_contracts import build_observed_volatility, select_completed_weekly_dates
+from market_data_contracts import (build_observed_volatility, latest_verified_cutoff,
+                                   select_completed_weekly_dates, validate_traded_quotes)
 from token_loader import load_tushare_token
 
 if hasattr(sys.stdout,"buffer") and sys.stdout.encoding.lower() not in ("utf-8","utf8"):
@@ -30,12 +30,6 @@ def fetch_adjusted_history(bar, **kwargs):
             time.sleep(5)
 
 
-def latest_verified_cutoff(base=BASE):
-    paths=[Path(base)/f'{model}_Model_Manifest.json' for model in ('BS','ZL','LSM')]
-    dates=[pd.Timestamp(json.loads(path.read_text(encoding='utf-8'))['input_cutoff']) for path in paths if path.exists()]
-    return max(dates) if dates else None
-
-
 def update(*,base=BASE,after=None,pro=None,bar=None):
     base=Path(base)
     protected=latest_verified_cutoff(base)
@@ -50,6 +44,7 @@ def update(*,base=BASE,after=None,pro=None,bar=None):
     if not len(dates):
         print('Volatility: no new completed weekly dates.',flush=True)
         return
+    validate_traded_quotes(price.loc[dates], base/'cb_amount_cache.csv')
     vol=old.reindex(index=dates,columns=price.columns)
     pending=price.reindex(index=dates).notna() & vol.isna()
     codes=pending.columns[pending.any()]
@@ -101,7 +96,7 @@ def main():
     p.add_argument('--print-bounds',action='store_true',help='Print next data start and latest protected model cutoff; no data access')
     a=p.parse_args()
     if a.print_bounds:
-        cutoff=latest_verified_cutoff()
+        cutoff=latest_verified_cutoff(BASE)
         if cutoff is None:p.error('A model manifest is required for incremental bounds')
         print((cutoff+pd.Timedelta(days=1)).strftime('%Y%m%d'),cutoff.strftime('%Y-%m-%d'))
         return

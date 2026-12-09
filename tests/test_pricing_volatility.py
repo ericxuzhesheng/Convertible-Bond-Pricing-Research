@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backtest'))
 import update_pricing_volatility as module
-from market_data_contracts import build_observed_volatility
+from market_data_contracts import DataContractError, build_observed_volatility
 
 
 def test_transient_history_failure_retries_without_fabricating_values(monkeypatch):
@@ -60,6 +60,7 @@ def test_asof_volatility_uses_only_recent_past_quotes_and_never_future_quotes():
 def test_new_observed_volatility_preserves_history_and_groups_underlying_fetch(tmp_path,monkeypatch):
     dates=pd.to_datetime(['2024-01-05','2024-01-12'])
     pd.DataFrame({'A':[100.,101.],'B':[110.,111.]},index=dates).to_csv(tmp_path/'cb_price_cache.csv')
+    pd.DataFrame({'A':[0.,100.],'B':[100.,100.]},index=dates).to_csv(tmp_path/'cb_amount_cache.csv')
     old=pd.DataFrame({'A':[np.nan,np.nan],'B':[.31,.42]},index=dates)
     cache=tmp_path/'bs_volatility_cache.csv';old.to_csv(cache)
     pd.DataFrame({'ts_code':['A','B'],'stk_cd':['S','S']}).to_csv(tmp_path/'cb_basic_info.csv',index=False)
@@ -83,6 +84,7 @@ def test_new_observed_volatility_preserves_history_and_groups_underlying_fetch(t
 def test_stale_underlying_is_reported_and_not_filled(tmp_path, monkeypatch, capsys):
     day = pd.Timestamp('2026-11-13')
     pd.DataFrame({'A': [71.372]}, index=[day]).to_csv(tmp_path/'cb_price_cache.csv')
+    pd.DataFrame({'A': [100.]}, index=[day]).to_csv(tmp_path/'cb_amount_cache.csv')
     cache = tmp_path/'bs_volatility_cache.csv'
     pd.DataFrame({'A': [np.nan]}, index=[day]).to_csv(cache)
     pd.DataFrame({'ts_code': ['A'], 'stk_cd': ['S']}).to_csv(tmp_path/'cb_basic_info.csv', index=False)
@@ -96,3 +98,16 @@ def test_stale_underlying_is_reported_and_not_filled(tmp_path, monkeypatch, caps
     message = capsys.readouterr().out
     assert 'last_observation=2026-10-12 age_days=32' in message
     assert 'reason=stale_adjusted_history' in message
+
+
+@pytest.mark.parametrize('turnover', [0., np.nan])
+def test_volatile_update_rejects_untraded_quote_even_with_cached_volatility(tmp_path, turnover):
+    dates = pd.to_datetime(['2026-11-27', '2026-12-04'])
+    pd.DataFrame({'A': [109., 109.]}, index=dates).to_csv(tmp_path/'cb_price_cache.csv')
+    pd.DataFrame({'A': [0., turnover]}, index=dates).to_csv(tmp_path/'cb_amount_cache.csv')
+    cache = tmp_path/'bs_volatility_cache.csv'
+    pd.DataFrame({'A': [.31, .31]}, index=dates).to_csv(cache)
+    original = cache.read_bytes()
+    with pytest.raises(DataContractError, match='2026-12-04 A: market close has no confirmed positive turnover'):
+        module.update(base=tmp_path, after='2026-11-27')
+    assert cache.read_bytes() == original
