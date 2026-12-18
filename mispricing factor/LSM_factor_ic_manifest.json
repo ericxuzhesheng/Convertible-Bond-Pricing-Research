@@ -2,8 +2,8 @@
   "model": "LSM",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-04",
-  "history_sha256": "14207636b54f108413364d8693beb3bd3fb513d0c7440eab5084054f05cf5be5",
+  "last_return_date": "2026-12-18",
+  "history_sha256": "04e04104c866eee33fcbcd7aeea0b668326a4e0fdf8121c2f50debf64eb0fd6b",
   "historical_columns": [
     "110030.SH",
     "110031.SH",
@@ -372,6 +372,7 @@
     "113709.SH",
     "113710.SH",
     "113711.SH",
+    "113712.SH",
     "118000.SH",
     "118001.SH",
     "118002.SH",
@@ -997,5 +998,5 @@
     "128144.SZ",
     "128145.SZ"
   ],
-  "historical_input_fingerprint": "b188a7b8052988359c23ed88198b38eb4d7613f4a421922bdab4945f3bced744"
+  "historical_input_fingerprint": "0cb6d4ee9764ee3d5af41b12cdc6872effd17d79d8fe2c642676c736e8b29f81"
 }

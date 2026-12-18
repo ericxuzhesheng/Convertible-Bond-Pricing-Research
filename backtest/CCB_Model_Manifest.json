@@ -408,10 +408,12 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-11",
+    "2026-12-18"
   ],
-  "input_cutoff": "2026-12-04",
-  "input_fingerprint": "7785fea17af92b103f9814728e9cae2c905957320ad17af15d782d5431738234",
+  "input_cutoff": "2026-12-18",
+  "input_fingerprint": "5dbf4676c2dcdec404ee190f9d73fc8257367682be678e6ebcf2a726546dc599",
   "model_parameters": {
     "model": "CCB",
     "implementation": "ccb-observed-curve-waivers-v1",
@@ -423,15 +425,15 @@
     "quote_basis": "full-price",
     "dividend_yield": 0.0
   },
-  "output_sha256": "a257b28eacda8c01600ec0b9065b27104c01edfd79a10f0c3ede0b68cf8f5297",
+  "output_sha256": "42fc31fe42e9381653884776f6bace209f9e34e38c94863bdfb5ac6ad2adec76",
   "artifact_sha256": {
-    "CCB_Model_Prices.csv": "b9a956a61c78aaf8b99e151a11da3a5b19f96a8dc2d8eedd4fca361284f14f4b",
-    "CCB_Market_Prices.csv": "b4e1cd9099388760192613db7fe6dc937bfde5199b845e715396dee7e6e938be",
-    "CCB_Model_Deviation_Abs.csv": "f0243220194e07229032b320f77abfeddf69fb1e3e819abc82a1b699f219a1b0",
-    "CCB_Model_Deviation_Pct.csv": "02daf20a35f6d7302b5f97b886e65089b678dc0bdba3feadbc7dca4d452050c1",
-    "CCB_Monte_Carlo_SE.csv": "cc11d40077a94d1c1b46e4d057416a2d6485ccbdf5306c99dbc43e6f140e43f3",
-    "CCB_Implied_Credit_Spread.csv": "34afd44dcb5bbccb9b0f29be2640b5b41f2bdef46721ca8e195dabaf1bd7f9d4",
-    "CCB_Pricing_Coverage.csv": "8cd71074875e2382bbd9e5bb1a8c5fec8bf06fe0c3eb3fc1cabb5638df9902f5",
+    "CCB_Model_Prices.csv": "bccfa0ea58a26969489b527a07bfab610928b00ff5263a25ea3b887b58641b3e",
+    "CCB_Market_Prices.csv": "955ada2863b46852178576c6f602aaa3e2d900e758a93928236885d41af16cd3",
+    "CCB_Model_Deviation_Abs.csv": "e94f2cc1939405d9f9d2383fd072ea37dddb865292e59c2baf7b67514f6b90c5",
+    "CCB_Model_Deviation_Pct.csv": "ec496818138ca94ffb90d5a92826e6f31221b975bf3ee1b2f217ef1e6182b37e",
+    "CCB_Monte_Carlo_SE.csv": "c1f65be26d9be9f61c5e450b949ac4775f623fce21af065c0eae5aff5719d249",
+    "CCB_Implied_Credit_Spread.csv": "d0d9a8512df9a22b9417d09db2ffe769bff115b60a499b179f94124079771e44",
+    "CCB_Pricing_Coverage.csv": "de204b452a705c93ae615a614a751c7a2843d7327606fb471ec9081c478a327f",
     "CCB_Pricing_Issues.csv": "b8d929b07712c0ef9fa69628f2bb4a5797ac5cd6f82d9c160a71d9b150d183b4"
   },
   "limitations": [

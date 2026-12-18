@@ -2,8 +2,8 @@
   "model": "BS",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-04",
-  "history_sha256": "858649e949589bbf36235e05dac47cd82cb5c4362eb3af1408789a2599a07c72",
+  "last_return_date": "2026-12-18",
+  "history_sha256": "3450c0814be0dba5dd2746c4f65579595fd39abab27cd362a6d6eb2083ea388f",
   "historical_columns": [
     "110030.SH",
     "110031.SH",
@@ -372,6 +372,7 @@
     "113709.SH",
     "113710.SH",
     "113711.SH",
+    "113712.SH",
     "118000.SH",
     "118001.SH",
     "118002.SH",
@@ -997,5 +998,5 @@
     "128144.SZ",
     "128145.SZ"
   ],
-  "historical_input_fingerprint": "27ec3deee14a90f09a79010d13ef58038f5eaba8167129d6364d22c2b2ebb2b5"
+  "historical_input_fingerprint": "33fa5355a395777a9144de2dd0678d4991a196c6b9754cb160def856a394e4dc"
 }

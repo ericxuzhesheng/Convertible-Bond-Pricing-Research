@@ -408,10 +408,12 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-11",
+    "2026-12-18"
   ],
-  "input_cutoff": "2026-12-04",
-  "input_fingerprint": "f128d2422429feb9b87d24d67d89c7c77107f9e60a2cf4bc00678ce9ad7db2db",
+  "input_cutoff": "2026-12-18",
+  "input_fingerprint": "45f6070329e8d7a51cb3ff533a82522c81ed3fffaef6c33d3a240745fab5df41",
   "model_parameters": {
     "model": "LSM",
     "implementation": "cashflow-stopping-lsm-v2.4",
@@ -428,15 +430,15 @@
     "quote_basis": "full-price",
     "coupon_timing": "contractual-dates; next-simulation-observation"
   },
-  "output_sha256": "1ce8c9fe90c28b6756256f3987943cec2ddfed970ea88b68a6ec9c75a87e74e0",
+  "output_sha256": "3280ec6737c335243fe5b59b0f0a83ee89e318152755e68242740dcda3d3f3a6",
   "artifact_sha256": {
-    "LSM_Model_Prices.csv": "40ecf0af468cd2e641d0975e418c1fa9df680326b18f9533dcc5eba9bb010f44",
-    "LSM_Market_Prices.csv": "b4e1cd9099388760192613db7fe6dc937bfde5199b845e715396dee7e6e938be",
-    "LSM_Model_Deviation_Abs.csv": "f4ad2f0a23936576848779236ef7f648c2d9796473d63f2adabee890fced6449",
-    "LSM_Model_Deviation_Pct.csv": "dbcd99e3a4aa3f4a94b2446fc32e5a541c8bfc7491318ffe7602d7c6fcf3eedc",
-    "LSM_Monte_Carlo_SE.csv": "fd50639fad13aecbcb3452608578c286b6701c7f8644870ea4d9e0a80fbca4cf",
-    "LSM_Implied_Credit_Spread.csv": "72b3dc62c391f84d19cc320dc434f20bdc626204cf13615e3d2cc3090d3d99ba",
-    "LSM_Pricing_Coverage.csv": "7f86300327e11da2800e58698fc8dee777e305480152d6fdb03998a558a037a2",
+    "LSM_Model_Prices.csv": "bc9c1717adb6319220dbefcdfb3bc3bd6d4585cd63004ff76d7ede43589e70c6",
+    "LSM_Market_Prices.csv": "955ada2863b46852178576c6f602aaa3e2d900e758a93928236885d41af16cd3",
+    "LSM_Model_Deviation_Abs.csv": "bdc18bf67fcc99b442fd720b355957db9f0ed635607dc77bac8077f1c361ae16",
+    "LSM_Model_Deviation_Pct.csv": "a02311e0f541463669adbd581a078da387a345621ecfed2bec379e4d7cc5aca3",
+    "LSM_Monte_Carlo_SE.csv": "a08413397b62e9b197f15a2b975f2a4b823ddf0f3601cede10a6e2c8637f70c0",
+    "LSM_Implied_Credit_Spread.csv": "daa9aed38a6232daf56fc3d36ea4394636699e5b5a474dffcf1e347fa0729ee5",
+    "LSM_Pricing_Coverage.csv": "71853edf97364a32c1331c20746d0869126e1fd81f601a6d11d51c17008ba4b0",
     "LSM_Pricing_Issues.csv": "4266cd2183e891c34c03d6a41d4193f839bf52bb29dbce25b28974e662efcb16"
   },
   "limitations": [

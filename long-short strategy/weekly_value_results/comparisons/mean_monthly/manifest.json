@@ -1,14 +1,14 @@
 {
   "engine_revision": 4,
   "input_vintage": {
-    "daily": "2026-12-04T20:47:43.220624+08:00",
+    "daily": "2026-12-18T17:27:15.292860+08:00",
     "pricing": {
-      "BS": "300ca7cb55541cece5e12a91287dc3ac247222459390d2aee06b5b656a6a148d",
-      "ZL": "3cd517840d337c4fce8ef7a4085e8ca5552e6e3e9040e0dbe041468c7320a00f",
-      "LSM": "1ce8c9fe90c28b6756256f3987943cec2ddfed970ea88b68a6ec9c75a87e74e0",
-      "CCB": "a257b28eacda8c01600ec0b9065b27104c01edfd79a10f0c3ede0b68cf8f5297"
+      "BS": "186d49bf3109f193cb827cadffe25b207656d1ed443852513c3647e7447a6a07",
+      "ZL": "7153d2ddf38e1a46c3710622a67c10bd32f93ed5bb3e5e6634a75c46970eb728",
+      "LSM": "3280ec6737c335243fe5b59b0f0a83ee89e318152755e68242740dcda3d3f3a6",
+      "CCB": "42fc31fe42e9381653884776f6bace209f9e34e38c94863bdfb5ac6ad2adec76"
     },
-    "events": "2026-12-04T20:47:43.233135+08:00",
+    "events": "2026-12-18T17:27:15.303874+08:00",
     "event_normalization": 2,
     "cashflows": 1795592556878516900,
     "suspensions": 1795592557123693700
@@ -30,8 +30,8 @@
     "start": "2019-01-25",
     "mode": "both"
   },
-  "input_cutoff": "2026-12-04",
-  "requested_end": "2026-12-04",
+  "input_cutoff": "2026-12-18",
+  "requested_end": "2026-12-18",
   "last_signal": "2026-11-27",
   "total_return_certified": false,
   "limitations": [

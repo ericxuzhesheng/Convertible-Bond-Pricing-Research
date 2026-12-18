@@ -1,26 +1,26 @@
 {
   "research_contract_version": "research-four-model-mean-v1",
-  "superseded_git_commit": "b21e6d7c2a0b609fb1f1233349d4ad4be7a8be7d",
+  "superseded_git_commit": "3b65f4fc034e48913683d82ee7a53729d47be83b",
   "pricing": {
     "BS": {
       "contract_version": "cashflow-pricing-v2",
-      "input_cutoff": "2026-12-04",
-      "output_sha256": "300ca7cb55541cece5e12a91287dc3ac247222459390d2aee06b5b656a6a148d"
+      "input_cutoff": "2026-12-18",
+      "output_sha256": "186d49bf3109f193cb827cadffe25b207656d1ed443852513c3647e7447a6a07"
     },
     "ZL": {
       "contract_version": "cashflow-pricing-v2",
-      "input_cutoff": "2026-12-04",
-      "output_sha256": "3cd517840d337c4fce8ef7a4085e8ca5552e6e3e9040e0dbe041468c7320a00f"
+      "input_cutoff": "2026-12-18",
+      "output_sha256": "7153d2ddf38e1a46c3710622a67c10bd32f93ed5bb3e5e6634a75c46970eb728"
     },
     "LSM": {
       "contract_version": "cashflow-pricing-v2",
-      "input_cutoff": "2026-12-04",
-      "output_sha256": "1ce8c9fe90c28b6756256f3987943cec2ddfed970ea88b68a6ec9c75a87e74e0"
+      "input_cutoff": "2026-12-18",
+      "output_sha256": "3280ec6737c335243fe5b59b0f0a83ee89e318152755e68242740dcda3d3f3a6"
     },
     "CCB": {
       "contract_version": "cashflow-pricing-v2",
-      "input_cutoff": "2026-12-04",
-      "output_sha256": "a257b28eacda8c01600ec0b9065b27104c01edfd79a10f0c3ede0b68cf8f5297"
+      "input_cutoff": "2026-12-18",
+      "output_sha256": "42fc31fe42e9381653884776f6bace209f9e34e38c94863bdfb5ac6ad2adec76"
     }
   },
   "factor_periods": {
@@ -30,7 +30,7 @@
     "CCB": 95,
     "Mean": 95
   },
-  "stage": "D:\\Github Repository\\Convertible-Bond-Pricing-Research\\backtest\\logs\\research_full_j3giys18",
+  "stage": "D:\\Github Repository\\Convertible-Bond-Pricing-Research\\backtest\\logs\\research_full_r87e4hqt",
   "total_return_certified": false,
   "frozen_tracking": "Original prospective evidence is preserved; recalculated research is retrospective"
 }

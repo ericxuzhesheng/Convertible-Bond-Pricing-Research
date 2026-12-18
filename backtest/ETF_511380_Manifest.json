@@ -9,10 +9,10 @@
   "listing_source": "https://static.cninfo.com.cn/finalpage/2020-04-07/1207460850.PDF",
   "listed_on": "2020-04-07",
   "adjustment": "close * exact-date adj_factor; no backfill before listing",
-  "requested_end": "2026-12-04",
+  "requested_end": "2026-12-18",
   "first_date": "2020-04-07",
-  "last_date": "2026-12-04",
-  "rows": 1617,
-  "fetched_at": "2026-12-04T12:44:21.819652+00:00",
-  "sha256": "640f00e845a4c69397341181f067d58d4a05c9b5613d4eabd68adf18ac2657dc"
+  "last_date": "2026-12-18",
+  "rows": 1627,
+  "fetched_at": "2026-12-18T09:23:52.904618+00:00",
+  "sha256": "e1e2f4f7b1fcc36a17ba10f804d49339cb155ca6f1a497db10c5097939a6c10c"
 }

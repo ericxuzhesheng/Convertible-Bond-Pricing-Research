@@ -15,6 +15,7 @@ SECURITY_CODE,SECUCODE,SECURITY_NAME_ABBR,NOTICE_DATE_SH,RECORD_DATE_SH,EXECUTE_
 113066,113066.SH,平煤转债,2024-06-29 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 113589,113589.SH,天创转债,2026-06-09 00:00:00,,,,2026-06-24 00:00:00,,announcement_date_alone_not_redemption_evidence
 113634,113634.SH,珀莱转债,2023-03-09 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
+113643,113643.SH,风语转债,2026-12-16 00:00:00,,,,,2,announcement_date_alone_not_redemption_evidence
 113646,113646.SH,永吉转债,2026-02-06 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 113647,113647.SH,禾丰转债,2022-12-05 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 113648,113648.SH,巨星转债,2023-12-13 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
@@ -33,7 +34,7 @@ SECURITY_CODE,SECUCODE,SECURITY_NAME_ABBR,NOTICE_DATE_SH,RECORD_DATE_SH,EXECUTE_
 118044,118044.SH,赛特转债,2026-04-21 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 118050,118050.SH,航宇转债,2026-10-17 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 118051,118051.SH,皓元转债,2026-10-31 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
-118056,118056.SH,路维转债,2026-08-20 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
+118056,118056.SH,路维转债,2026-12-18 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 118058,118058.SH,微导转债,2026-10-13 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 118059,118059.SH,颀中转债,2026-06-18 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 118060,118060.SH,瑞可转债,2026-06-10 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
@@ -78,7 +79,7 @@ SECURITY_CODE,SECUCODE,SECURITY_NAME_ABBR,NOTICE_DATE_SH,RECORD_DATE_SH,EXECUTE_
 127038,127038.SZ,国微转债,2022-07-29 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 127047,127047.SZ,帝欧转债,2026-05-09 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 127050,127050.SZ,麒麟转债,2024-11-08 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
-127053,127053.SZ,豪美转债,2026-05-26 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
+127053,127053.SZ,豪美转债,2026-12-17 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 127055,127055.SZ,精装转债,2026-03-17 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 127064,127064.SZ,杭氧转债,2023-04-28 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence
 127069,127069.SZ,小熊转债,2023-05-09 00:00:00,,,,,,announcement_date_alone_not_redemption_evidence

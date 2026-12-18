@@ -1,0 +1,239 @@
+{
+  "source": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "cutoff": "2026-12-18",
+  "observed_at": "2026-12-18T17:27:15.303874+08:00",
+  "previous_cutoff": "2026-12-04",
+  "previous_observed_at": "2026-12-04T20:47:43.233135+08:00",
+  "changes": [
+    {
+      "ts_code": "113042.SH",
+      "previous": null,
+      "current": {
+        "SECURITY_CODE": "113042",
+        "SECUCODE": "113042.SH",
+        "SECURITY_NAME_ABBR": "上银转债",
+        "NOTICE_DATE_SH": "2026-12-12 00:00:00",
+        "RECORD_DATE_SH": "2027-01-22 00:00:00",
+        "EXECUTE_PRICE_SH": 112.0,
+        "EXECUTE_START_DATESH": "2027-01-25 00:00:00",
+        "DELIST_DATE": "2027-01-25 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "113643.SH",
+      "previous": null,
+      "current": {
+        "SECURITY_CODE": "113643",
+        "SECUCODE": "113643.SH",
+        "SECURITY_NAME_ABBR": "风语转债",
+        "NOTICE_DATE_SH": "2026-12-16 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "118056.SH",
+      "previous": {
+        "SECURITY_CODE": "118056",
+        "SECUCODE": "118056.SH",
+        "SECURITY_NAME_ABBR": "路维转债",
+        "NOTICE_DATE_SH": "2026-08-20 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": null
+      },
+      "current": {
+        "SECURITY_CODE": "118056",
+        "SECUCODE": "118056.SH",
+        "SECURITY_NAME_ABBR": "路维转债",
+        "NOTICE_DATE_SH": "2026-12-18 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": null
+      }
+    },
+    {
+      "ts_code": "123088.SZ",
+      "previous": {
+        "SECURITY_CODE": "123088",
+        "SECUCODE": "123088.SZ",
+        "SECURITY_NAME_ABBR": "威唐转债",
+        "NOTICE_DATE_SH": "2026-11-03 00:00:00",
+        "RECORD_DATE_SH": "2026-12-14 00:00:00",
+        "EXECUTE_PRICE_SH": 115.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "123088",
+        "SECUCODE": "123088.SZ",
+        "SECURITY_NAME_ABBR": "威唐转债",
+        "NOTICE_DATE_SH": "2026-11-03 00:00:00",
+        "RECORD_DATE_SH": "2026-12-14 00:00:00",
+        "EXECUTE_PRICE_SH": 115.0,
+        "EXECUTE_START_DATESH": "2026-12-15 00:00:00",
+        "DELIST_DATE": "2026-12-15 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "123090.SZ",
+      "previous": {
+        "SECURITY_CODE": "123090",
+        "SECUCODE": "123090.SZ",
+        "SECURITY_NAME_ABBR": "三诺转债",
+        "NOTICE_DATE_SH": "2026-11-17 00:00:00",
+        "RECORD_DATE_SH": "2026-12-18 00:00:00",
+        "EXECUTE_PRICE_SH": 112.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "123090",
+        "SECUCODE": "123090.SZ",
+        "SECURITY_NAME_ABBR": "三诺转债",
+        "NOTICE_DATE_SH": "2026-11-17 00:00:00",
+        "RECORD_DATE_SH": "2026-12-18 00:00:00",
+        "EXECUTE_PRICE_SH": 112.0,
+        "EXECUTE_START_DATESH": "2026-12-21 00:00:00",
+        "DELIST_DATE": "2026-12-21 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "123091.SZ",
+      "previous": {
+        "SECURITY_CODE": "123091",
+        "SECUCODE": "123091.SZ",
+        "SECURITY_NAME_ABBR": "长海转债",
+        "NOTICE_DATE_SH": "2026-11-18 00:00:00",
+        "RECORD_DATE_SH": "2026-12-22 00:00:00",
+        "EXECUTE_PRICE_SH": 111.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "123091",
+        "SECUCODE": "123091.SZ",
+        "SECURITY_NAME_ABBR": "长海转债",
+        "NOTICE_DATE_SH": "2026-11-18 00:00:00",
+        "RECORD_DATE_SH": "2026-12-22 00:00:00",
+        "EXECUTE_PRICE_SH": 111.0,
+        "EXECUTE_START_DATESH": "2026-12-23 00:00:00",
+        "DELIST_DATE": "2026-12-23 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "123092.SZ",
+      "previous": {
+        "SECURITY_CODE": "123092",
+        "SECUCODE": "123092.SZ",
+        "SECURITY_NAME_ABBR": "天壕转债",
+        "NOTICE_DATE_SH": "2026-11-19 00:00:00",
+        "RECORD_DATE_SH": "2026-12-23 00:00:00",
+        "EXECUTE_PRICE_SH": 115.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "123092",
+        "SECUCODE": "123092.SZ",
+        "SECURITY_NAME_ABBR": "天壕转债",
+        "NOTICE_DATE_SH": "2026-11-19 00:00:00",
+        "RECORD_DATE_SH": "2026-12-23 00:00:00",
+        "EXECUTE_PRICE_SH": 115.0,
+        "EXECUTE_START_DATESH": "2026-12-24 00:00:00",
+        "DELIST_DATE": "2026-12-24 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "127053.SZ",
+      "previous": {
+        "SECURITY_CODE": "127053",
+        "SECUCODE": "127053.SZ",
+        "SECURITY_NAME_ABBR": "豪美转债",
+        "NOTICE_DATE_SH": "2026-05-26 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": null
+      },
+      "current": {
+        "SECURITY_CODE": "127053",
+        "SECUCODE": "127053.SZ",
+        "SECURITY_NAME_ABBR": "豪美转债",
+        "NOTICE_DATE_SH": "2026-12-17 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": null
+      }
+    },
+    {
+      "ts_code": "128044.SZ",
+      "previous": {
+        "SECURITY_CODE": "128044",
+        "SECUCODE": "128044.SZ",
+        "SECURITY_NAME_ABBR": "岭南转债",
+        "NOTICE_DATE_SH": "2024-07-08 00:00:00",
+        "RECORD_DATE_SH": "2024-08-14 00:00:00",
+        "EXECUTE_PRICE_SH": 107.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "128044",
+        "SECUCODE": "128044.SZ",
+        "SECURITY_NAME_ABBR": "岭南转债",
+        "NOTICE_DATE_SH": "2024-07-08 00:00:00",
+        "RECORD_DATE_SH": "2024-08-14 00:00:00",
+        "EXECUTE_PRICE_SH": 107.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": "2026-12-14 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "128142.SZ",
+      "previous": {
+        "SECURITY_CODE": "128142",
+        "SECUCODE": "128142.SZ",
+        "SECURITY_NAME_ABBR": "新乳转债",
+        "NOTICE_DATE_SH": "2026-11-12 00:00:00",
+        "RECORD_DATE_SH": "2026-12-17 00:00:00",
+        "EXECUTE_PRICE_SH": 110.0,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "128142",
+        "SECUCODE": "128142.SZ",
+        "SECURITY_NAME_ABBR": "新乳转债",
+        "NOTICE_DATE_SH": "2026-11-12 00:00:00",
+        "RECORD_DATE_SH": "2026-12-17 00:00:00",
+        "EXECUTE_PRICE_SH": 110.0,
+        "EXECUTE_START_DATESH": "2026-12-18 00:00:00",
+        "DELIST_DATE": "2026-12-18 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    }
+  ]
+}

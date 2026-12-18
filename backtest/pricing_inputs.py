@@ -37,6 +37,7 @@ class PricingInputs:
         self.basic = pd.read_csv(self.directory/"cb_basic_info.csv", dtype=str).drop_duplicates("ts_code").set_index("ts_code")
         for field in ["value_date", "maturity_date", "conv_start_date", "conv_end_date", "list_date", "delist_date"]:
             self.basic[field] = self.basic[field].map(contract_date)
+        self.conversion_start_notices = self._read_conversion_start_notices()
         self.clauses = pd.read_csv(self.directory/"cb_clause_terms.csv").drop_duplicates("ts_code").set_index("ts_code")
         self.curve = pd.read_csv(self.directory/"rf_yield_cache.csv", index_col=0, parse_dates=True, float_precision="round_trip").sort_index()
         self.curve.columns = self.curve.columns.astype(float)
@@ -67,6 +68,33 @@ class PricingInputs:
             except (DataContractError, ValueError, TypeError, OverflowError) as exc:
                 self.static_errors[code] = str(exc)
 
+    def _read_conversion_start_notices(self):
+        path = self.directory / "cb_conversion_start_notices.csv"
+        if not path.exists():
+            return {}
+        fields = ["available_date", "previous_start_date", "conv_start_date"]
+        rows = pd.read_csv(path, dtype=str, usecols=["ts_code", *fields])
+        for field in fields:
+            rows[field] = pd.to_datetime(rows[field], format="%Y-%m-%d")
+        if rows.isna().any().any() or rows.duplicated(["ts_code", "available_date"]).any():
+            raise DataContractError("missing or duplicate conversion start notice")
+        result = {}
+        for code, notices in rows.sort_values("available_date").groupby("ts_code"):
+            changes = list(notices.itertuples(index=False))
+            expected = self.basic["conv_start_date"].get(code)
+            for notice in reversed(changes):
+                if notice.conv_start_date != expected:
+                    raise DataContractError(f"{code}: conversion start notices disagree with contractual dates")
+                expected = notice.previous_start_date
+            result[code] = changes
+        return result
+
+    def conversion_start_on(self, code, date):
+        for notice in self.conversion_start_notices.get(code, ()):
+            if date < notice.available_date:
+                return notice.previous_start_date
+        return self.basic.at[code, "conv_start_date"]
+
     def dates(self, start="2019-01-01", end=None):
         dates = select_completed_weekly_dates(self.market.index)
         return dates[(dates >= pd.Timestamp(start)) & (dates <= pd.Timestamp(end or dates.max()))]
@@ -96,7 +124,8 @@ class PricingInputs:
                    if not np.isfinite(value) or (key != "volatility" and value <= 0)]
         if invalid:
             raise DataContractError("missing or invalid observed inputs: " + ", ".join(invalid))
-        if values["volatility"] < 0 or pd.isna(row.conv_start_date) or pd.isna(row.maturity_date):
+        conversion_start = self.conversion_start_on(code, date)
+        if values["volatility"] < 0 or pd.isna(conversion_start) or pd.isna(row.maturity_date):
             raise DataContractError("invalid volatility or contractual dates")
         tenors, rates = self.observed_curve(date)
         dates, amounts, starts, ends, accrual_rates = self.static[code]
@@ -113,7 +142,7 @@ class PricingInputs:
         end = row.conv_end_date if pd.notna(row.conv_end_date) else row.maturity_date
         base = Contract(parity=float(values["parity"]), maturity=float(flow_times[-1]),
             redemption=float(flow_amounts[-1]), sigma=float(values["volatility"]), spread=spread,
-            par=float(row.par_value), conversion_start=max(0., (row.conv_start_date-date).days/365.),
+            par=float(row.par_value), conversion_start=max(0., (conversion_start-date).days/365.),
             conversion_end=(end-date).days/365.,
             coupon_times=flow_times[:-1], coupon_amounts=flow_amounts[:-1],
             accrual_starts=(starts-date).days.to_numpy(float)/365.,
@@ -147,7 +176,7 @@ class PricingInputs:
         put_redemption = base.par*float(fixed_put[1])/100 if fixed_put else (float(fixed_yuan[1]) if fixed_yuan else base.par)
         observed = self.frames["parity"].loc[:date, code]
         # Counts before the conversion period cannot qualify for issuer calls.
-        call_observed = observed.loc[observed.index >= basic.conv_start_date]
+        call_observed = observed.loc[observed.index >= self.conversion_start_on(code, date)]
         history = build_clause_history_state(conversion_value=call_observed, valuation_date=date,
             par_value=base.par, put_trigger_ratio=put_ratio,
             put_eligible_start=put_start, redeem_trigger_ratio=call_ratio,
@@ -171,6 +200,12 @@ class PricingInputs:
         fields = ["par_value","value_date","maturity_date","maturity_call_price","rate_clause",
                   "interest_freq","conv_start_date","conv_end_date","list_date","delist_date"]
         selected=self.basic.reindex(codes)[fields].copy()
+        observed_notices = []
+        for code, notices in self.conversion_start_notices.items():
+            if code in codes:
+                selected.at[code, "conv_start_date"] = notices[0].previous_start_date
+                observed_notices.extend((code, str(notice.available_date.date()), str(notice.conv_start_date.date()))
+                                        for notice in notices if notice.available_date <= cutoff)
         # Future listing/delisting events cannot affect a verified past prefix.
         # Preserve events on/before cutoff, which do change historical eligibility.
         for field in ('list_date','delist_date'):
@@ -183,4 +218,6 @@ class PricingInputs:
         for field in ('resale_clause','redeem_clause'):
             selected[field]=selected[field].fillna('').map(lambda value:re.sub(r'\s+','',str(value)))
         digest.update(selected.to_csv(lineterminator="\n").encode())
+        if observed_notices:
+            digest.update(json.dumps(observed_notices).encode())
         return digest.hexdigest()

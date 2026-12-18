@@ -120,6 +120,7 @@ def test_effective_curve_yields_preserve_annual_discount_factors():
 
 def test_explicit_no_price_put_contract_is_not_given_a_default_put():
     data=PricingInputs.__new__(PricingInputs)
+    data.conversion_start_notices = {}
     day=pd.Timestamp('2024-01-05')
     data.basic=pd.DataFrame({'maturity_date':[pd.Timestamp('2029-01-05')],
         'conv_start_date':[pd.Timestamp('2023-01-05')]},index=['A'])
@@ -140,6 +141,7 @@ def test_explicit_no_price_put_contract_is_not_given_a_default_put():
 @pytest.mark.parametrize('prefix',['自本次可转债','本次发行的可转债'])
 def test_ordinal_put_start_and_fixed_full_cash_amount(prefix):
     data=PricingInputs.__new__(PricingInputs);day=pd.Timestamp('2024-01-05')
+    data.conversion_start_notices = {}
     data.basic=pd.DataFrame({'value_date':[pd.Timestamp('2020-06-01')],
         'maturity_date':[pd.Timestamp('2026-06-01')],
         'conv_start_date':[pd.Timestamp('2020-12-01')]},index=['A'])
@@ -151,7 +153,7 @@ def test_ordinal_put_start_and_fixed_full_cash_amount(prefix):
     assert c.put_start==0. and c.put_redemption==103. and c.put_includes_accrued
 
 
-def test_input_fingerprint_is_stable_across_platform_newlines(monkeypatch):
+def test_input_fingerprint_is_stable_across_platform_newlines(monkeypatch, tmp_path):
     import os
     data=PricingInputs.__new__(PricingInputs);day=pd.Timestamp('2024-01-05')
     data.market=pd.DataFrame({'A':[100.]},index=[day]);data.frames={'market':data.market}
@@ -159,6 +161,9 @@ def test_input_fingerprint_is_stable_across_platform_newlines(monkeypatch):
     fields=['par_value','value_date','maturity_date','maturity_call_price','rate_clause',
         'interest_freq','conv_start_date','conv_end_date','list_date','delist_date']
     data.basic=pd.DataFrame({key:['100'] for key in fields},index=['A'])
+    data.basic['conv_start_date'] = pd.Timestamp('2024-01-13')
+    data.directory = tmp_path
+    data.conversion_start_notices = {}
     terms=['source_ok','put_trigger_ratio','put_window_days','put_eligible_years',
         'redeem_trigger_ratio','redeem_window_days','redeem_required_days','resale_clause','redeem_clause']
     data.clauses=pd.DataFrame({key:['130%\r\n条款'] if key.endswith('clause') else [1.] for key in terms},index=['A'])
@@ -172,5 +177,19 @@ def test_input_fingerprint_is_stable_across_platform_newlines(monkeypatch):
     data.basic.at['A','delist_date']=pd.Timestamp('2024-01-05')
     assert data.fingerprint(day,{})!=first
     data.basic.at['A','delist_date']=pd.NaT
+    after_notice = pd.Timestamp('2024-01-12')
+    before_update = data.fingerprint(after_notice, {})
+    (tmp_path/'cb_conversion_start_notices.csv').write_text(
+        'ts_code,available_date,previous_start_date,conv_start_date\n'
+        'A,2024-01-10,2024-01-13,2024-01-15\n', encoding='utf-8')
+    data.basic.at['A','conv_start_date'] = pd.Timestamp('2024-01-15')
+    data.conversion_start_notices = data._read_conversion_start_notices()
+    assert data.conversion_start_on('A', day) == pd.Timestamp('2024-01-13')
+    assert data.conversion_start_on('A', after_notice) == pd.Timestamp('2024-01-15')
+    assert data.fingerprint(day, {}) == first
+    assert data.fingerprint(after_notice, {}) != before_update
+    data.basic.at['A','conv_start_date'] = pd.Timestamp('2024-01-16')
+    with pytest.raises(DataContractError, match='conversion start notices disagree'):
+        data._read_conversion_start_notices()
     data.clauses.at['A','redeem_clause']='140%条款'
     assert data.fingerprint(day,{})!=first
