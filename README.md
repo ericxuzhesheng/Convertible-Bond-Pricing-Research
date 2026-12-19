@@ -422,3 +422,7 @@ Market deviations are not errors against known fair value. Issuer behaviour, div
 - [Zheshang Securities — Pricing Panorama](report/Zheshang_Securities_Convertible_Bond_Pricing_Panorama_Models_Algorithms_and_Applications_20231201.pdf)
 - [Guosheng Securities — Redemption Probability Adjusted Pricing](report/Guosheng_Securities_Convertible_Bond_Redemption_Probability_Adjusted_Pricing_Model_20240208.pdf)
 - [Zheshang Securities — Option Pricing, Factor Enhancement and Clause Games](report/Zheshang_Securities_Convertible_Bond_Quantitative_Investing_Option_Pricing_Factor_Enhancement_and_Clause_Games_20250918.pdf)
+
+## 同花顺数据对账
+
+将最近 6 个观测日的转债 ETF 基准（511380.SH）收益与同花顺前复权日线对账。Windows 周更通过用户环境变量读取 Key，结果位于 `backtest/logs/hithink_check_*.json`。日收益和窗口累计收益超过 10 bp 标记复核。缺数、差异和接口错误会单独记录。现有数据源和研究结果仅由原流程更新。配置 Actions Secret `HITHINK_FINANCE_API_KEY` 后，检查结果见工作流的 `hithink-cross-check` 产物。缺少凭据时报告 `skipped`。

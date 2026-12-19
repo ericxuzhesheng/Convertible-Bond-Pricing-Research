@@ -104,6 +104,10 @@ if "%~1"=="--no-publish" (
     if errorlevel 1 goto :fail
 )
 
+echo Checking the 511380.SH benchmark against Hithink ... >> "%LOG_FILE%"
+"%PYTHON%" "%BACKTEST_DIR%check_hithink.py" --input "%BACKTEST_DIR%ETF_511380_Daily.csv" --report "%LOG_DIR%\hithink_check_%DATESTAMP%.json" >> "%LOG_FILE%" 2>&1
+if errorlevel 1 echo [WARN] Hithink cross-check needs review. See the check report and log. >> "%LOG_FILE%"
+
 (
 echo ==============================================================
 echo Weekly update completed: %DATE% %TIME%

@@ -195,3 +195,20 @@ jobs:
             git commit -m "chore: complete weekly cloud update $(date -u +%Y%m%d)"
             git push origin "HEAD:main"
           fi
+
+      - name: Cross-check with Hithink Financial API
+        id: hithink
+        continue-on-error: true
+        env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
+        run: >-
+          python backtest/check_hithink.py --input backtest/ETF_511380_Daily.csv
+          --report "$RUNNER_TEMP/hithink-cross-check.json"
+
+      - name: Save Hithink cross-check report
+        if: steps.hithink.outcome == 'success' || steps.hithink.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: hithink-cross-check
+          path: ${{ runner.temp }}/hithink-cross-check.json
+          retention-days: 14
