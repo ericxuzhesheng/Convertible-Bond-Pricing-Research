@@ -410,10 +410,11 @@
     "2026-11-27",
     "2026-12-04",
     "2026-12-11",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-25"
   ],
-  "input_cutoff": "2026-12-18",
-  "input_fingerprint": "99c8074468f4b50d845dd1bfeb991efd2c5c45481d12cf83fefd5ce11a350db2",
+  "input_cutoff": "2026-12-25",
+  "input_fingerprint": "1692d72ee973d27e952a1442b6c10224ab3f1146313e7718d680d51ef179d376",
   "model_parameters": {
     "model": "BS",
     "implementation": "cashflow-stopping-v2.3",
@@ -430,15 +431,15 @@
     "quote_basis": "full-price",
     "coupon_timing": "contractual-dates; next-simulation-observation"
   },
-  "output_sha256": "186d49bf3109f193cb827cadffe25b207656d1ed443852513c3647e7447a6a07",
+  "output_sha256": "e37b255ff34f09487794a362ee6a213e411efd6571311d9badbd1c2a860001c7",
   "artifact_sha256": {
-    "BS_Model_Prices.csv": "a48a8e6f94a1070a53e578f0cf3fa525ae1eaa04b8d18f5b09ac6f2eb39bfa7d",
-    "Market_Prices.csv": "955ada2863b46852178576c6f602aaa3e2d900e758a93928236885d41af16cd3",
-    "BS_Model_Deviation_Abs.csv": "e7fca5f43681562a2be1857412c2fc25c938ec55b0da0983bed696dce068223a",
-    "BS_Model_Deviation_Pct.csv": "6f1d311066a957600924a83c2a12f9cb44f87dee79b0782ea36fa809125b135d",
-    "BS_Monte_Carlo_SE.csv": "e067d8864f8346f03ba0e3ec7386191d4782b1001a896c2b06d26a9c6db56935",
-    "BS_Implied_Credit_Spread.csv": "daa9aed38a6232daf56fc3d36ea4394636699e5b5a474dffcf1e347fa0729ee5",
-    "BS_Pricing_Coverage.csv": "71853edf97364a32c1331c20746d0869126e1fd81f601a6d11d51c17008ba4b0",
+    "BS_Model_Prices.csv": "01423dc33626054a8cddd3c8d44e5b4ed88f895dfffec2777437d4d099e163ee",
+    "Market_Prices.csv": "b42ec69d7e69dd799a98394fcf6657a8ba2a3a0f6f2cce93cf0290838c572c69",
+    "BS_Model_Deviation_Abs.csv": "278ad3efcdd89ca9d92462350acebbcab2418a9439b2dbcddbc1412e7dfc39f4",
+    "BS_Model_Deviation_Pct.csv": "1e0de764d863c01d8ab105992d8773e77c1d87a5a6ee48fc4a159933324a86f0",
+    "BS_Monte_Carlo_SE.csv": "62d479f23b5911868fa0ed15df5ef9e8c2d383e11d0caa1f1c0dea6d31465b59",
+    "BS_Implied_Credit_Spread.csv": "e2f3c1caa5c6c0b62e0eaf58c2dacba7b727e647fc33a0ceffa76e19c7e87c92",
+    "BS_Pricing_Coverage.csv": "ec9cc90082143b1f5f72ba6b5a96adf10c3dcf6a804a2240eef190c721f63749",
     "BS_Pricing_Issues.csv": "4266cd2183e891c34c03d6a41d4193f839bf52bb29dbce25b28974e662efcb16"
   },
   "limitations": [

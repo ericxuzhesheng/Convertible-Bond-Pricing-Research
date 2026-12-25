@@ -1,18 +1,18 @@
 {
   "BS": {
-    "manifest_sha256": "275cb273c8c6d703bef8af89062b2baf262f924206fc320792360b8bc44c9dee",
-    "cutoff": "2026-12-18"
+    "manifest_sha256": "dedb4d81f03f7a7fa3b04454b1bdddac1f4c9ff45a77f1fb2086e9c42627b812",
+    "cutoff": "2026-12-25"
   },
   "ZL": {
-    "manifest_sha256": "884e81afdf08a8c7942c21fe7c31de98cba89cbfae15a079d16b444958c9e1ee",
-    "cutoff": "2026-12-18"
+    "manifest_sha256": "f751f0a0abc454fd3c0f1b5289ceb049d4f1a71aae150ce7119b2e03ceafe1c8",
+    "cutoff": "2026-12-25"
   },
   "LSM": {
-    "manifest_sha256": "adba602105d199fd43617beca885ace89ce597ffad88fd6c3a6a0440301b40df",
-    "cutoff": "2026-12-18"
+    "manifest_sha256": "2417c8f57cc99b575b98b755c56529b53acdc6a38aaaa22f09fb5d1c6b287bf4",
+    "cutoff": "2026-12-25"
   },
   "CCB": {
-    "manifest_sha256": "fa460b1c87b46a91119ffe9b28021a2cb37fbc637534646e23b29e2ff43fbfd7",
-    "cutoff": "2026-12-18"
+    "manifest_sha256": "23999e6b5021f9b4c4ff238e9c57285e42cfd16f347b39244be9e175057f06d4",
+    "cutoff": "2026-12-25"
   }
 }

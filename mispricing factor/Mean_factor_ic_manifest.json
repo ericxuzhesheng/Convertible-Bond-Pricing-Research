@@ -2,8 +2,8 @@
   "model": "Mean",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-18",
-  "history_sha256": "309c2f2fcfb191ff8d33826f484cfd0867bff2e2a64c63f63d5c32bad4dd6f62",
+  "last_return_date": "2026-12-25",
+  "history_sha256": "5dbe3dd3000794cda3da9eaba20f1617354f6a7d7b3889b4e10b2744e13d5e14",
   "historical_columns": [
     "110030.SH",
     "110031.SH",

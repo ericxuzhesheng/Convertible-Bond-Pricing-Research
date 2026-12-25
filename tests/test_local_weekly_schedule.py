@@ -15,7 +15,8 @@ def test_local_task_schedule_and_runtime():
     launcher = (ROOT/'backtest/run_scheduled_weekly.ps1').read_text(encoding='utf-8')
     assert "$env:PYTHONNOUSERSITE = '1'" in launcher
     assert 'logs\\plot_runtime' in launcher
-    assert '.AddHours(16).AddMinutes(30)' in setup
+    assert '.AddHours(20).AddMinutes(30)' in setup
+    assert '.AddHours(20).AddMinutes(30)' in launcher
     assert '-WindowStyle Hidden' in setup
     assert '-StartWhenAvailable' in setup
     assert 'foreach ($offset in 0..12)' in setup

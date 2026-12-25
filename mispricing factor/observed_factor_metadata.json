@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T09:28:15.776034+00:00",
+  "generated_at_utc": "2026-12-25T09:30:54.104747+00:00",
   "source": {
     "price": "backtest/cb_price_cache.csv (Tushare cb_daily)",
     "amount": "backtest/cb_amount_cache.csv (Tushare cb_daily)",

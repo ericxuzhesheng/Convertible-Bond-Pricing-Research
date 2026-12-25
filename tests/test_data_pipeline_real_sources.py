@@ -912,6 +912,54 @@ def test_cached_yield_curve_preserves_float_precision(monkeypatch, tmp_path):
     np.testing.assert_array_equal(actual.to_numpy(), expected.to_numpy())
 
 
+def test_late_yields_cannot_change_the_latest_verified_week(monkeypatch, tmp_path):
+    cache = tmp_path / "rf_yield_cache.csv"
+    cache.write_text(",1.0,3.0\n2026-12-17,0.010444,0.010784\n")
+    monkeypatch.setattr(data_pipeline, "RF_CACHE", str(cache))
+    (tmp_path / "BS_Model_Manifest.json").write_text('{"input_cutoff":"2026-12-11"}')
+    (tmp_path / "CCB_Model_Manifest.json").write_text('{"input_cutoff":"2026-12-18"}')
+    calls = []
+
+    def delayed_release(*, start_date, end_date):
+        calls.append((start_date, end_date))
+        return pd.DataFrame({
+            "曲线名称": ["中债国债收益率曲线"] * 4,
+            "日期": ["2026-12-17", "2026-12-18", "2026-12-24", "2026-12-28"],
+            "1年": [9., 1., 1.0431, 2.], "2年": [2.] * 4, "3年": [1.2] * 4,
+        })
+
+    monkeypatch.setattr(data_pipeline.ak, "bond_china_yield", delayed_release)
+    result = data_pipeline.fetch_yield_curve("20261219", "20261225")
+    assert calls == [("20261219", "20261225")]
+    assert list(result.columns) == [1., 3.]
+    assert list(result.index) == list(pd.to_datetime(["2026-12-17", "2026-12-24"]))
+    assert result.iloc[0].tolist() == [0.010444, 0.010784]
+    assert result.iloc[1, 0] == pytest.approx(0.010431)
+    saved = cache.read_bytes()
+    data_pipeline.fetch_yield_curve("20261219", "20261225")
+    assert cache.read_bytes() == saved
+    (tmp_path / "BS_Model_Manifest.json").write_text('{"input_cutoff":"2026-12-25"}')
+    data_pipeline.fetch_yield_curve("20261219", "20261225")
+    assert len(calls) == 2
+    assert cache.read_bytes() == saved
+
+
+def test_unpublished_yields_keep_observation_date_and_seven_day_limit(monkeypatch, tmp_path):
+    cache = tmp_path / "rf_yield_cache.csv"
+    cache.write_text(",1.0,3.0\n2026-12-18,0.0101,0.0107\n")
+    saved = cache.read_bytes()
+    monkeypatch.setattr(data_pipeline, "RF_CACHE", str(cache))
+    monkeypatch.setattr(data_pipeline.ak, "bond_china_yield", lambda **kwargs: pd.DataFrame())
+
+    curve = data_pipeline.fetch_yield_curve("20261219", "20261225")
+    assert cache.read_bytes() == saved
+    assert list(curve.index) == [pd.Timestamp("2026-12-18")]
+    observed = data_pipeline.interpolate_observed_yield_curve
+    assert observed(curve, pd.Timestamp("2026-12-25"), 2.0) == pytest.approx(0.0104)
+    with pytest.raises(DataContractError, match="stale"):
+        observed(curve, pd.Timestamp("2026-12-26"), 2.0)
+
+
 def test_yield_curve_download_is_split_into_subannual_requests(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,

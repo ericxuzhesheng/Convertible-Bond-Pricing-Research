@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/定价模型-BS%20%C2%B7%20ZL%20%C2%B7%20LSM%20%C2%B7%20CCB-F2C94C?style=for-the-badge" alt="BS + ZL + LSM + CCB">
-  <img src="https://img.shields.io/badge/定价截止-2026--12--18-4CAF50?style=for-the-badge" alt="Pricing through 2026-12-18">
+  <img src="https://img.shields.io/badge/定价截止-2026--12--25-4CAF50?style=for-the-badge" alt="Pricing through 2026-12-25">
   <img src="https://img.shields.io/badge/研究频率-周度定价与策略-9B51E0?style=for-the-badge" alt="Weekly pricing and strategy">
 </p>
 
@@ -68,15 +68,15 @@ BS、ZL、LSM、CCB 各占 25%。同一券日需有四个正且有限的估值�
 <!-- pricing-metrics-zh:start -->
 ## 定价结果
 
-同样本比较覆盖 **151,237 个有效券日、408 个观察周**，均价为四个模型价格的算术平均。MSE 单位为元²，RMSE、MAE 和平均偏差为元，MAPE 为绝对百分比偏差。平均偏差为理论价减市场价，R²相对于市场报价均值计算。最低单周共同覆盖率 **93.54%**，最新周 **303/303** 只。指标衡量模型与市场报价的偏离。
+同样本比较覆盖 **151,538 个有效券日、409 个观察周**，均价为四个模型价格的算术平均。MSE 单位为元²，RMSE、MAE 和平均偏差为元，MAPE 为绝对百分比偏差。平均偏差为理论价减市场价，R²相对于市场报价均值计算。最低单周共同覆盖率 **93.54%**，最新周 **301/301** 只。指标衡量模型与市场报价的偏离。
 
 | 模型 | 样本数 | MSE | RMSE | MAE | MAPE | 平均偏差 | R² |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BS | 151,237 | 934.14 | 30.56 | 13.16 | 9.11% | +1.67 | 0.821 |
-| ZL | 151,237 | 959.19 | 30.97 | 12.11 | 7.88% | -9.13 | 0.816 |
-| LSM | 151,237 | 930.34 | 30.50 | 11.01 | 7.04% | -6.50 | 0.821 |
-| CCB | 151,237 | 950.22 | 30.83 | 11.44 | 7.30% | -8.52 | 0.818 |
-| Mean | 151,237 | 908.63 | 30.14 | 10.92 | 7.08% | -5.62 | 0.826 |
+| BS | 151,538 | 933.80 | 30.56 | 13.16 | 9.10% | +1.67 | 0.821 |
+| ZL | 151,538 | 959.19 | 30.97 | 12.11 | 7.88% | -9.14 | 0.816 |
+| LSM | 151,538 | 930.28 | 30.50 | 11.01 | 7.04% | -6.50 | 0.821 |
+| CCB | 151,538 | 950.15 | 30.82 | 11.44 | 7.31% | -8.52 | 0.817 |
+| Mean | 151,538 | 908.49 | 30.14 | 10.92 | 7.08% | -5.62 | 0.825 |
 <!-- pricing-metrics-zh:end -->
 
 [指标数据](backtest/Pricing_Metrics.csv) · [当前研究来源](backtest/Research_Migration.json) · [历史重建验证](backtest/Pricing_Validation.json)
@@ -87,47 +87,47 @@ BS、ZL、LSM、CCB 各占 25%。同一券日需有四个正且有限的估值�
 
 | 模型 | 因子 | 持有期数 | IC | Rank IC | ICIR | Rank ICIR | IC 为正比例 |
 |---|---|---|---|---|---|---|---|
-| BS | 定价偏差 | 95 | 0.083 | 0.047 | 0.51 | 0.29 | 66.3% |
-| BS | 流动性 | 95 | -0.035 | -0.078 | -0.15 | -0.42 | 46.3% |
-| BS | 动量 | 95 | 0.014 | -0.009 | 0.07 | -0.05 | 58.9% |
-| BS | 量价相关性 | 95 | -0.008 | -0.061 | -0.05 | -0.39 | 46.3% |
-| BS | 估值 | 95 | 0.057 | 0.061 | 0.28 | 0.36 | 63.2% |
-| BS | 波动率 | 95 | -0.029 | -0.079 | -0.11 | -0.30 | 45.3% |
-| ZL | 流动性 | 95 | -0.035 | -0.078 | -0.15 | -0.42 | 46.3% |
-| ZL | 动量 | 95 | 0.014 | -0.009 | 0.07 | -0.05 | 58.9% |
-| ZL | 量价相关性 | 95 | -0.008 | -0.061 | -0.05 | -0.39 | 46.3% |
-| ZL | 估值 | 95 | 0.057 | 0.061 | 0.28 | 0.36 | 63.2% |
-| ZL | 波动率 | 95 | -0.029 | -0.079 | -0.11 | -0.30 | 45.3% |
-| ZL | 定价偏差 | 95 | 0.100 | 0.090 | 0.51 | 0.53 | 73.7% |
-| LSM | 流动性 | 95 | -0.035 | -0.078 | -0.15 | -0.42 | 46.3% |
-| LSM | 定价偏差 | 95 | 0.101 | 0.108 | 0.47 | 0.58 | 75.8% |
-| LSM | 动量 | 95 | 0.014 | -0.009 | 0.07 | -0.05 | 58.9% |
-| LSM | 量价相关性 | 95 | -0.008 | -0.061 | -0.05 | -0.39 | 46.3% |
-| LSM | 估值 | 95 | 0.057 | 0.061 | 0.28 | 0.36 | 63.2% |
-| LSM | 波动率 | 95 | -0.029 | -0.079 | -0.11 | -0.30 | 45.3% |
-| CCB | 定价偏差 | 95 | 0.108 | 0.112 | 0.50 | 0.57 | 71.6% |
-| CCB | 流动性 | 95 | -0.034 | -0.076 | -0.15 | -0.42 | 47.4% |
-| CCB | 动量 | 95 | 0.022 | -0.010 | 0.10 | -0.06 | 63.2% |
-| CCB | 量价相关性 | 95 | -0.008 | -0.060 | -0.05 | -0.37 | 46.3% |
-| CCB | 估值 | 95 | 0.050 | 0.058 | 0.24 | 0.34 | 56.8% |
-| CCB | 波动率 | 95 | -0.025 | -0.077 | -0.09 | -0.29 | 50.5% |
-| Mean | 流动性 | 95 | -0.034 | -0.076 | -0.15 | -0.42 | 47.4% |
-| Mean | 均价偏差 | 95 | 0.104 | 0.091 | 0.52 | 0.53 | 72.6% |
-| Mean | 动量 | 95 | 0.022 | -0.010 | 0.10 | -0.06 | 63.2% |
-| Mean | 量价相关性 | 95 | -0.008 | -0.060 | -0.05 | -0.37 | 46.3% |
-| Mean | 估值 | 95 | 0.050 | 0.058 | 0.24 | 0.34 | 56.8% |
-| Mean | 波动率 | 95 | -0.025 | -0.077 | -0.09 | -0.29 | 50.5% |
+| BS | 定价偏差 | 95 | 0.084 | 0.048 | 0.51 | 0.29 | 66.3% |
+| BS | 流动性 | 95 | -0.037 | -0.079 | -0.16 | -0.43 | 46.3% |
+| BS | 动量 | 95 | 0.015 | -0.008 | 0.07 | -0.05 | 58.9% |
+| BS | 量价相关性 | 95 | -0.010 | -0.063 | -0.06 | -0.39 | 46.3% |
+| BS | 估值 | 95 | 0.057 | 0.062 | 0.28 | 0.36 | 63.2% |
+| BS | 波动率 | 95 | -0.032 | -0.081 | -0.12 | -0.30 | 45.3% |
+| ZL | 流动性 | 95 | -0.037 | -0.079 | -0.16 | -0.43 | 46.3% |
+| ZL | 动量 | 95 | 0.015 | -0.008 | 0.07 | -0.05 | 58.9% |
+| ZL | 量价相关性 | 95 | -0.010 | -0.063 | -0.06 | -0.39 | 46.3% |
+| ZL | 估值 | 95 | 0.057 | 0.062 | 0.28 | 0.36 | 63.2% |
+| ZL | 波动率 | 95 | -0.032 | -0.081 | -0.12 | -0.30 | 45.3% |
+| ZL | 定价偏差 | 95 | 0.102 | 0.092 | 0.51 | 0.53 | 73.7% |
+| LSM | 流动性 | 95 | -0.037 | -0.079 | -0.16 | -0.43 | 46.3% |
+| LSM | 定价偏差 | 95 | 0.103 | 0.110 | 0.47 | 0.58 | 75.8% |
+| LSM | 动量 | 95 | 0.015 | -0.008 | 0.07 | -0.05 | 58.9% |
+| LSM | 量价相关性 | 95 | -0.010 | -0.063 | -0.06 | -0.39 | 46.3% |
+| LSM | 估值 | 95 | 0.057 | 0.062 | 0.28 | 0.36 | 63.2% |
+| LSM | 波动率 | 95 | -0.032 | -0.081 | -0.12 | -0.30 | 45.3% |
+| CCB | 定价偏差 | 95 | 0.110 | 0.114 | 0.50 | 0.57 | 71.6% |
+| CCB | 流动性 | 95 | -0.037 | -0.078 | -0.16 | -0.42 | 47.4% |
+| CCB | 动量 | 95 | 0.022 | -0.009 | 0.10 | -0.06 | 63.2% |
+| CCB | 量价相关性 | 95 | -0.010 | -0.062 | -0.06 | -0.38 | 46.3% |
+| CCB | 估值 | 95 | 0.050 | 0.059 | 0.24 | 0.34 | 56.8% |
+| CCB | 波动率 | 95 | -0.029 | -0.080 | -0.10 | -0.30 | 50.5% |
+| Mean | 流动性 | 95 | -0.037 | -0.078 | -0.16 | -0.42 | 47.4% |
+| Mean | 均价偏差 | 95 | 0.106 | 0.093 | 0.53 | 0.53 | 72.6% |
+| Mean | 动量 | 95 | 0.022 | -0.009 | 0.10 | -0.06 | 63.2% |
+| Mean | 量价相关性 | 95 | -0.010 | -0.062 | -0.06 | -0.38 | 46.3% |
+| Mean | 估值 | 95 | 0.050 | 0.059 | 0.24 | 0.34 | 56.8% |
+| Mean | 波动率 | 95 | -0.029 | -0.080 | -0.10 | -0.30 | 50.5% |
 
 ## 组合规则与结果
 
 周度策略按四模型均价相对当日收盘价的估值余量排名，在风险合格池中最多选取前 20%，要求扣除往返成本后的估值余量至少为 2%。单边综合摩擦 5bp，单券最多 10%，未使用资金保留现金。下一交易日开盘重新检查冻结估值给出的买入上限。账户按日核算模拟成交、费用、年化 3% 的假设借券成本和有记录的陈旧估值。
 
-组合日度核算截至 **2026-12-18**。
+组合日度核算截至 **2026-12-25**。
 
 | 组合 | 年化研究收益 | 夏普 | 最大回撤 |
 |---|---|---|---|
-| long_only | 15.56% | 1.22 | -17.15% |
-| long_short | 12.12% | 1.22 | -12.12% |
+| long_only | 15.24% | 1.19 | -17.15% |
+| long_short | 12.15% | 1.22 | -12.12% |
 
 净值是观测价格与已核验现金流的研究估计。历史付息、原始财务版本和券源仍未全部核验，因此不能称为完整总收益或事前实盘记录。事后重算信号不会覆盖原有交易前冻结证据。
 
@@ -135,11 +135,11 @@ BS、ZL、LSM、CCB 各占 25%。同一券日需有四个正且有限的估值�
 
 | 模型 | 年化超额收益 | 夏普 | 最大回撤 |
 |---|---|---|---|
-| BS | 10.44% | 0.67 | -29.72% |
-| ZL | 9.55% | 0.65 | -28.45% |
-| LSM | 9.62% | 0.66 | -28.32% |
-| CCB | 10.51% | 0.7 | -29.05% |
-| Mean | 10.30% | 0.69 | -28.60% |
+| BS | 9.65% | 0.6 | -34.38% |
+| ZL | 8.80% | 0.58 | -33.58% |
+| LSM | 8.86% | 0.59 | -33.49% |
+| CCB | 9.74% | 0.63 | -33.07% |
+| Mean | 9.53% | 0.62 | -33.77% |
 
 ## 关键图表
 
@@ -205,7 +205,13 @@ python backtest/rebuild_research_outputs.py --full-history --refresh-inputs --pr
 
 该研究入口读取已有定价、刷新策略输入并重算研究结果。常规周更新在本地运行 `backtest/weekly_update.bat`，包括前置数据和定价更新、周报生成及推送 GitHub。GitHub Actions 已取消定时触发，仅保留手动备用入口。
 
-通过 `backtest/setup_weekly_task.ps1` 注册 Windows 本地任务：每周五北京时间 16:30，使用已验证的 Python 环境。电脑需开机、联网且用户已登录；错过时间后在条件满足时补跑，失败后每小时重试一次、最多12次。校验失败停止发布，自动提交仅包含周更新产物，保留无关的本地修改。
+通过 `backtest/setup_weekly_task.ps1` 注册 Windows 本地任务：每周五北京时间 20:30，使用已验证的 Python 环境。电脑需开机、联网且用户已登录；错过时间后在条件满足时补跑，失败后每小时重试一次、最多12次。校验失败停止发布，自动提交仅包含周更新产物，保留无关的本地修改。
+
+周度定价使用估值日及此前最近一次观测的国债收益率曲线，最多沿用 7 个自然日。已验证周次的定价输入保留当时可用的版本。
+
+## 同花顺数据对账
+
+将最近 6 个观测日的转债 ETF 基准（511380.SH）收益与同花顺前复权日线对账。Windows 周更通过用户环境变量读取 Key，结果位于 `backtest/logs/hithink_check_*.json`。日收益和窗口累计收益超过 10 bp 标记复核。缺数、差异和接口错误会单独记录。现有数据源和研究结果仅由原流程更新。配置 Actions Secret `HITHINK_FINANCE_API_KEY` 后，检查结果见工作流的 `hithink-cross-check` 产物。缺少凭据时报告 `skipped`。
 
 ## 局限性
 
@@ -270,15 +276,15 @@ The mean weights BS, ZL, LSM and CCB at 25% each. A bond-date requires four posi
 <!-- pricing-metrics-en:start -->
 ## Pricing results
 
-All models use the same **151,237 valid bond-date cells over 408 observed weeks**. MSE is in yuan²; RMSE, MAE and bias are in yuan. Bias is model minus market price; R² uses the market-price mean as its constant baseline. Minimum weekly common coverage is **93.54%**, with **303/303** bonds in the latest week. These are market-price deviation diagnostics.
+All models use the same **151,538 valid bond-date cells over 409 observed weeks**. MSE is in yuan²; RMSE, MAE and bias are in yuan. Bias is model minus market price; R² uses the market-price mean as its constant baseline. Minimum weekly common coverage is **93.54%**, with **301/301** bonds in the latest week. These are market-price deviation diagnostics.
 
 | Model | N | MSE | RMSE | MAE | MAPE | Bias | R² |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BS | 151,237 | 934.14 | 30.56 | 13.16 | 9.11% | +1.67 | 0.821 |
-| ZL | 151,237 | 959.19 | 30.97 | 12.11 | 7.88% | -9.13 | 0.816 |
-| LSM | 151,237 | 930.34 | 30.50 | 11.01 | 7.04% | -6.50 | 0.821 |
-| CCB | 151,237 | 950.22 | 30.83 | 11.44 | 7.30% | -8.52 | 0.818 |
-| Mean | 151,237 | 908.63 | 30.14 | 10.92 | 7.08% | -5.62 | 0.826 |
+| BS | 151,538 | 933.80 | 30.56 | 13.16 | 9.10% | +1.67 | 0.821 |
+| ZL | 151,538 | 959.19 | 30.97 | 12.11 | 7.88% | -9.14 | 0.816 |
+| LSM | 151,538 | 930.28 | 30.50 | 11.01 | 7.04% | -6.50 | 0.821 |
+| CCB | 151,538 | 950.15 | 30.82 | 11.44 | 7.31% | -8.52 | 0.817 |
+| Mean | 151,538 | 908.49 | 30.14 | 10.92 | 7.08% | -5.62 | 0.825 |
 <!-- pricing-metrics-en:end -->
 
 [Pricing metrics](backtest/Pricing_Metrics.csv) · [Current research provenance](backtest/Research_Migration.json) · [Archived rebuild validation](backtest/Pricing_Validation.json)
@@ -289,47 +295,47 @@ Five observed factors accompany each model's valuation gap: liquidity, volatilit
 
 | Model | Factor | Periods | IC | Rank IC | ICIR | Rank ICIR | Positive IC |
 |---|---|---|---|---|---|---|---|
-| BS | Mispricing | 95 | 0.083 | 0.047 | 0.51 | 0.29 | 66.3% |
-| BS | Liquidity | 95 | -0.035 | -0.078 | -0.15 | -0.42 | 46.3% |
-| BS | Momentum | 95 | 0.014 | -0.009 | 0.07 | -0.05 | 58.9% |
-| BS | Price-volume | 95 | -0.008 | -0.061 | -0.05 | -0.39 | 46.3% |
-| BS | Valuation | 95 | 0.057 | 0.061 | 0.28 | 0.36 | 63.2% |
-| BS | Volatility | 95 | -0.029 | -0.079 | -0.11 | -0.30 | 45.3% |
-| ZL | Liquidity | 95 | -0.035 | -0.078 | -0.15 | -0.42 | 46.3% |
-| ZL | Momentum | 95 | 0.014 | -0.009 | 0.07 | -0.05 | 58.9% |
-| ZL | Price-volume | 95 | -0.008 | -0.061 | -0.05 | -0.39 | 46.3% |
-| ZL | Valuation | 95 | 0.057 | 0.061 | 0.28 | 0.36 | 63.2% |
-| ZL | Volatility | 95 | -0.029 | -0.079 | -0.11 | -0.30 | 45.3% |
-| ZL | Mispricing | 95 | 0.100 | 0.090 | 0.51 | 0.53 | 73.7% |
-| LSM | Liquidity | 95 | -0.035 | -0.078 | -0.15 | -0.42 | 46.3% |
-| LSM | Mispricing | 95 | 0.101 | 0.108 | 0.47 | 0.58 | 75.8% |
-| LSM | Momentum | 95 | 0.014 | -0.009 | 0.07 | -0.05 | 58.9% |
-| LSM | Price-volume | 95 | -0.008 | -0.061 | -0.05 | -0.39 | 46.3% |
-| LSM | Valuation | 95 | 0.057 | 0.061 | 0.28 | 0.36 | 63.2% |
-| LSM | Volatility | 95 | -0.029 | -0.079 | -0.11 | -0.30 | 45.3% |
-| CCB | Mispricing | 95 | 0.108 | 0.112 | 0.50 | 0.57 | 71.6% |
-| CCB | Liquidity | 95 | -0.034 | -0.076 | -0.15 | -0.42 | 47.4% |
-| CCB | Momentum | 95 | 0.022 | -0.010 | 0.10 | -0.06 | 63.2% |
-| CCB | Price-volume | 95 | -0.008 | -0.060 | -0.05 | -0.37 | 46.3% |
-| CCB | Valuation | 95 | 0.050 | 0.058 | 0.24 | 0.34 | 56.8% |
-| CCB | Volatility | 95 | -0.025 | -0.077 | -0.09 | -0.29 | 50.5% |
-| Mean | Liquidity | 95 | -0.034 | -0.076 | -0.15 | -0.42 | 47.4% |
-| Mean | Mean-price deviation | 95 | 0.104 | 0.091 | 0.52 | 0.53 | 72.6% |
-| Mean | Momentum | 95 | 0.022 | -0.010 | 0.10 | -0.06 | 63.2% |
-| Mean | Price-volume | 95 | -0.008 | -0.060 | -0.05 | -0.37 | 46.3% |
-| Mean | Valuation | 95 | 0.050 | 0.058 | 0.24 | 0.34 | 56.8% |
-| Mean | Volatility | 95 | -0.025 | -0.077 | -0.09 | -0.29 | 50.5% |
+| BS | Mispricing | 95 | 0.084 | 0.048 | 0.51 | 0.29 | 66.3% |
+| BS | Liquidity | 95 | -0.037 | -0.079 | -0.16 | -0.43 | 46.3% |
+| BS | Momentum | 95 | 0.015 | -0.008 | 0.07 | -0.05 | 58.9% |
+| BS | Price-volume | 95 | -0.010 | -0.063 | -0.06 | -0.39 | 46.3% |
+| BS | Valuation | 95 | 0.057 | 0.062 | 0.28 | 0.36 | 63.2% |
+| BS | Volatility | 95 | -0.032 | -0.081 | -0.12 | -0.30 | 45.3% |
+| ZL | Liquidity | 95 | -0.037 | -0.079 | -0.16 | -0.43 | 46.3% |
+| ZL | Momentum | 95 | 0.015 | -0.008 | 0.07 | -0.05 | 58.9% |
+| ZL | Price-volume | 95 | -0.010 | -0.063 | -0.06 | -0.39 | 46.3% |
+| ZL | Valuation | 95 | 0.057 | 0.062 | 0.28 | 0.36 | 63.2% |
+| ZL | Volatility | 95 | -0.032 | -0.081 | -0.12 | -0.30 | 45.3% |
+| ZL | Mispricing | 95 | 0.102 | 0.092 | 0.51 | 0.53 | 73.7% |
+| LSM | Liquidity | 95 | -0.037 | -0.079 | -0.16 | -0.43 | 46.3% |
+| LSM | Mispricing | 95 | 0.103 | 0.110 | 0.47 | 0.58 | 75.8% |
+| LSM | Momentum | 95 | 0.015 | -0.008 | 0.07 | -0.05 | 58.9% |
+| LSM | Price-volume | 95 | -0.010 | -0.063 | -0.06 | -0.39 | 46.3% |
+| LSM | Valuation | 95 | 0.057 | 0.062 | 0.28 | 0.36 | 63.2% |
+| LSM | Volatility | 95 | -0.032 | -0.081 | -0.12 | -0.30 | 45.3% |
+| CCB | Mispricing | 95 | 0.110 | 0.114 | 0.50 | 0.57 | 71.6% |
+| CCB | Liquidity | 95 | -0.037 | -0.078 | -0.16 | -0.42 | 47.4% |
+| CCB | Momentum | 95 | 0.022 | -0.009 | 0.10 | -0.06 | 63.2% |
+| CCB | Price-volume | 95 | -0.010 | -0.062 | -0.06 | -0.38 | 46.3% |
+| CCB | Valuation | 95 | 0.050 | 0.059 | 0.24 | 0.34 | 56.8% |
+| CCB | Volatility | 95 | -0.029 | -0.080 | -0.10 | -0.30 | 50.5% |
+| Mean | Liquidity | 95 | -0.037 | -0.078 | -0.16 | -0.42 | 47.4% |
+| Mean | Mean-price deviation | 95 | 0.106 | 0.093 | 0.53 | 0.53 | 72.6% |
+| Mean | Momentum | 95 | 0.022 | -0.009 | 0.10 | -0.06 | 63.2% |
+| Mean | Price-volume | 95 | -0.010 | -0.062 | -0.06 | -0.38 | 46.3% |
+| Mean | Valuation | 95 | 0.050 | 0.059 | 0.24 | 0.34 | 56.8% |
+| Mean | Volatility | 95 | -0.029 | -0.080 | -0.10 | -0.30 | 50.5% |
 
 ## Portfolio rules and results
 
 The weekly value strategy ranks the four-model mean relative to the same-day close. It selects at most the highest eligible quintile and requires a 2% valuation margin after round-trip friction. One-way friction is 5bp. Each long is capped at 10%, with unused capital in cash. Frozen valuation limits are checked again at the next session's open. Daily accounting includes observed executions, transaction costs, a 3% annual short-borrow assumption and explicitly recorded stale or unexplained marks.
 
-Daily portfolio accounting through **2026-12-18**.
+Daily portfolio accounting through **2026-12-25**.
 
 | Portfolio | Annualized research return | Sharpe | Max drawdown |
 |---|---|---|---|
-| long_only | 15.56% | 1.22 | -17.15% |
-| long_short | 12.12% | 1.22 | -12.12% |
+| long_only | 15.24% | 1.19 | -17.15% |
+| long_short | 12.15% | 1.22 | -12.12% |
 
 These are research estimates from observed prices and verified cash flows. Complete historical coupons, original financial vintages and short availability remain unverified, so the curves are not certified total returns or prospective live records. Original frozen tracking evidence is never replaced by a retrospectively recalculated signal.
 
@@ -337,11 +343,11 @@ The monthly six-factor portfolios rank equal-weight standardized factors and hol
 
 | Model | Annualized excess return | Sharpe | Max drawdown |
 |---|---|---|---|
-| BS | 10.44% | 0.67 | -29.72% |
-| ZL | 9.55% | 0.65 | -28.45% |
-| LSM | 9.62% | 0.66 | -28.32% |
-| CCB | 10.51% | 0.7 | -29.05% |
-| Mean | 10.30% | 0.69 | -28.60% |
+| BS | 9.65% | 0.6 | -34.38% |
+| ZL | 8.80% | 0.58 | -33.58% |
+| LSM | 8.86% | 0.59 | -33.49% |
+| CCB | 9.74% | 0.63 | -33.07% |
+| Mean | 9.53% | 0.62 | -33.77% |
 
 ## Key figures
 
@@ -407,7 +413,9 @@ python backtest/rebuild_research_outputs.py --full-history --refresh-inputs --pr
 
 This research entrypoint uses saved pricing outputs, refreshes strategy inputs and recalculates research. Routine weekly updates run locally with `backtest/weekly_update.bat`, including the preceding data and pricing stages, weekly reports and GitHub publication. GitHub Actions has no scheduled trigger; its manual entrypoint is retained as an optional fallback.
 
-Register the local Windows task with `backtest/setup_weekly_task.ps1`: Fridays at 16:30 Beijing time, using a validated Python environment. The computer must be on, online and the user logged in; missed starts are retried when available. Failed runs retry hourly up to 12 times. Validation failures stop publication. Only generated weekly outputs are committed, preserving unrelated local changes.
+Register the local Windows task with `backtest/setup_weekly_task.ps1`: Fridays at 20:30 Beijing time, using a validated Python environment. The computer must be on, online and the user logged in; missed starts are retried when available. Failed runs retry hourly up to 12 times. Validation failures stop publication. Only generated weekly outputs are committed, preserving unrelated local changes.
+
+Weekly pricing uses the latest observed government curve available as of the valuation date, up to seven calendar days old. Later releases cannot change a verified pricing week.
 
 ## Limitations
 
@@ -422,7 +430,3 @@ Market deviations are not errors against known fair value. Issuer behaviour, div
 - [Zheshang Securities — Pricing Panorama](report/Zheshang_Securities_Convertible_Bond_Pricing_Panorama_Models_Algorithms_and_Applications_20231201.pdf)
 - [Guosheng Securities — Redemption Probability Adjusted Pricing](report/Guosheng_Securities_Convertible_Bond_Redemption_Probability_Adjusted_Pricing_Model_20240208.pdf)
 - [Zheshang Securities — Option Pricing, Factor Enhancement and Clause Games](report/Zheshang_Securities_Convertible_Bond_Quantitative_Investing_Option_Pricing_Factor_Enhancement_and_Clause_Games_20250918.pdf)
-
-## 同花顺数据对账
-
-将最近 6 个观测日的转债 ETF 基准（511380.SH）收益与同花顺前复权日线对账。Windows 周更通过用户环境变量读取 Key，结果位于 `backtest/logs/hithink_check_*.json`。日收益和窗口累计收益超过 10 bp 标记复核。缺数、差异和接口错误会单独记录。现有数据源和研究结果仅由原流程更新。配置 Actions Secret `HITHINK_FINANCE_API_KEY` 后，检查结果见工作流的 `hithink-cross-check` 产物。缺少凭据时报告 `skipped`。

@@ -8,7 +8,7 @@ $successFile = Join-Path $PSScriptRoot 'logs\weekly_scheduler_success.txt'
 if (-not $CheckOnly) {
     $now = Get-Date
     $daysSinceFriday = ([int]$now.DayOfWeek - [int][DayOfWeek]::Friday + 7) % 7
-    $friday = $now.Date.AddDays(-$daysSinceFriday).AddHours(16).AddMinutes(30)
+    $friday = $now.Date.AddDays(-$daysSinceFriday).AddHours(20).AddMinutes(30)
     if ($friday -gt $now) { $friday = $friday.AddDays(-7) }
     $week = $friday.ToString('yyyyMMdd')
     if ((Test-Path -LiteralPath $successFile) -and

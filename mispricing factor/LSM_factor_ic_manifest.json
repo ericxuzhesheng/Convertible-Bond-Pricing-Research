@@ -2,8 +2,8 @@
   "model": "LSM",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-18",
-  "history_sha256": "04e04104c866eee33fcbcd7aeea0b668326a4e0fdf8121c2f50debf64eb0fd6b",
+  "last_return_date": "2026-12-25",
+  "history_sha256": "3ce91843215dc84988e6111228053ed794b215b8ca11cffc9bccd5badeeaf847",
   "historical_columns": [
     "110030.SH",
     "110031.SH",

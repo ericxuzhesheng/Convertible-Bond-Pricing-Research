@@ -14,7 +14,7 @@ Absolute pricing research for Chinese A-share convertible bonds using four model
 
 The pipeline goes: raw data → pricing → mispricing signal → long-short strategy.
 
-Current verified local model cutoff and daily strategy-input cutoff are both **2026-11-27**. The production ensemble equally weights BS, ZL, LSM and CCB on the shared weekly calendar from 2019. The standalone CCB archive also includes 2017 and 2018. Pricing and six-factor text tables dated **2026-08-28** are archived evidence. Routine weekly work is strictly
+Current verified local model cutoff and daily strategy-input cutoff are both **2026-12-25**. The production ensemble equally weights BS, ZL, LSM and CCB on the shared weekly calendar from 2019. The standalone CCB archive also includes 2017 and 2018. Pricing and six-factor text tables dated **2026-08-28** are archived evidence. Routine weekly work is strictly
 incremental for market data and pricing. Recalculate derived factors, IC,
 strategies, figures and README on every weekly update using the verified pricing
 baseline. A full-history pricing rebuild requires an explicit maintainer request.
@@ -103,11 +103,11 @@ python backtest/regenerate_plots.py
 
 ### Weekly automation (local Windows task)
 
-Routine updates run locally every Friday at 16:30 Asia/Shanghai through
+Routine updates run locally every Friday at 20:30 Asia/Shanghai through
 `run_scheduled_weekly.ps1` and `weekly_update.bat`. Register with
 `backtest/setup_weekly_task.ps1`. The computer must be on, online and the
-user logged in. Windows Task Scheduler triggers hourly from Friday 16:30
-through Saturday 04:30. After successful publication the launcher skips the
+user logged in. Windows Task Scheduler triggers hourly from Friday 20:30
+through Saturday 08:30. After successful publication the launcher skips the
 remaining attempts for that week. Each attempt uses the same validation and
 publishing guards. Weekly acquisition prefers Tushare pure-bond values and
 fills undercovered dates with same-session Eastmoney valuations checked against
@@ -321,7 +321,7 @@ batch calls. Do not remove these sleeps.
 ### Pipeline order in `weekly_update.bat`
 
 ```
-16:30 Friday
+20:30 Friday
   │
   ├─ manifest cutoff          ← 读取已验证截止日，只允许后续新交易周
   ├─ data_pipeline.py         ← 从截止日次日起增量更新真实市场数据
@@ -361,12 +361,12 @@ Factor CSV bond code format: `sh110030` → normalized to `110030.SH` by `_stand
 | 属性 | 值 |
 |------|-----|
 | 任务名 | ConvertibleBond_WeeklyUpdate |
-| 触发 | 每周五 16:30 |
+| 触发 | 每周五 20:30 |
 | 执行 | 隐藏 PowerShell 运行 `run_scheduled_weekly.ps1` |
 | 登录类型 | Interactive（当前用户，需已登录） |
 | 网络要求 | 仅在网络可用时运行 |
 | 超时 | 6 小时 |
-| 失败补跑 | 每小时触发，至周六 04:30，成功后跳过本周剩余触发 |
+| 失败补跑 | 每小时触发，至周六 08:30，成功后跳过本周剩余触发 |
 
 When Friday is a public holiday, the completed pricing date is the last open
 session of that week. If there are no new completed sessions, acquisition skips

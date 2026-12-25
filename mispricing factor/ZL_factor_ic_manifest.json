@@ -2,8 +2,8 @@
   "model": "ZL",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-18",
-  "history_sha256": "fb46bcc186695458bc7b684676e1a615a331a0229172d37adadef27e1c48554c",
+  "last_return_date": "2026-12-25",
+  "history_sha256": "2d1155e5022ad191029128abd5204774d72446824b8148f0782369fc5cdee03d",
   "historical_columns": [
     "110030.SH",
     "110031.SH",

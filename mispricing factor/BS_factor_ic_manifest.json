@@ -2,8 +2,8 @@
   "model": "BS",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-18",
-  "history_sha256": "3450c0814be0dba5dd2746c4f65579595fd39abab27cd362a6d6eb2083ea388f",
+  "last_return_date": "2026-12-25",
+  "history_sha256": "7296db4c7bc50c05e97f485d2472e285a597871fd5ac2509a8f1f45ce01f1b9b",
   "historical_columns": [
     "110030.SH",
     "110031.SH",

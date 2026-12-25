@@ -1,14 +1,14 @@
 {
   "engine_revision": 4,
   "input_vintage": {
-    "daily": "2026-12-18T17:27:15.292860+08:00",
+    "daily": "2026-12-25T17:29:43.836594+08:00",
     "pricing": {
-      "BS": "186d49bf3109f193cb827cadffe25b207656d1ed443852513c3647e7447a6a07",
-      "ZL": "7153d2ddf38e1a46c3710622a67c10bd32f93ed5bb3e5e6634a75c46970eb728",
-      "LSM": "3280ec6737c335243fe5b59b0f0a83ee89e318152755e68242740dcda3d3f3a6",
-      "CCB": "42fc31fe42e9381653884776f6bace209f9e34e38c94863bdfb5ac6ad2adec76"
+      "BS": "e37b255ff34f09487794a362ee6a213e411efd6571311d9badbd1c2a860001c7",
+      "ZL": "987ff90f048c1bce33bdafcb01e5087d86abd027a45a52585b17e4798c50a39c",
+      "LSM": "fd04ef5ad760d6fc0cd22450ae868b8f6139721a06599de24e64812916d102a7",
+      "CCB": "f52495b929de995e22229d2037ad7c4a7cf78cae521980278f943f7e4eb34a33"
     },
-    "events": "2026-12-18T17:27:15.303874+08:00",
+    "events": "2026-12-25T17:29:43.846387+08:00",
     "event_normalization": 2,
     "cashflows": 1795592556878516900,
     "suspensions": 1795592557123693700
@@ -30,9 +30,9 @@
     "start": "2019-01-01",
     "mode": "both"
   },
-  "input_cutoff": "2026-12-18",
-  "requested_end": "2026-12-18",
-  "last_signal": "2026-12-18",
+  "input_cutoff": "2026-12-25",
+  "requested_end": "2026-12-25",
+  "last_signal": "2026-12-25",
   "total_return_certified": false,
   "limitations": [
     "cb_call: 抱歉，您没有接口(cb_call)访问权限，权限的具体详情访问：https://tushare.pro/document/1?doc_id=108。",

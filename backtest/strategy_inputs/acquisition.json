@@ -1,9 +1,9 @@
 {
   "start": "2019-01-01",
-  "cutoff": "2026-12-18",
-  "daily_dates": 1932,
-  "issuers": 122,
-  "fetched_at": "2026-12-18T17:27:15.292860+08:00",
+  "cutoff": "2026-12-25",
+  "daily_dates": 1937,
+  "issuers": 127,
+  "fetched_at": "2026-12-25T17:29:43.836594+08:00",
   "status": "complete",
   "failures": [],
   "research_limitations": [

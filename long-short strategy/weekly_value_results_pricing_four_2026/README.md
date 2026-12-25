@@ -55,3 +55,4 @@
 - [2026-12-04](weeks/2026-12-04.md)：historical_research
 - [2026-12-11](weeks/2026-12-11.md)：historical_research
 - [2026-12-18](weeks/2026-12-18.md)：historical_research
+- [2026-12-25](weeks/2026-12-25.md)：historical_research

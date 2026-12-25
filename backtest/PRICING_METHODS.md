@@ -12,6 +12,12 @@ remain separate inputs. Maturity redemption already contains the final coupon;
 it is not added twice. YYYYMMDD and YYYYMMDD.0 dates are parsed as calendar
 dates rather than nanoseconds since 1970.
 
+Weekly acquisition only appends yield observations after both the last cached
+observation and the latest verified cutoff across the four models. A curve
+released after that cutoff cannot be backfilled into a verified week.
+Each valuation uses the most recent observed curve on or before its date,
+with a maximum age of seven calendar days.
+
 The model converts annual effective government yields with `log1p(yield)`
 and interpolates these continuous zero-rate proxies to form
 `D(t) = exp(-interpolated_continuous_rate(t) * t)`. It does not claim a bootstrapped

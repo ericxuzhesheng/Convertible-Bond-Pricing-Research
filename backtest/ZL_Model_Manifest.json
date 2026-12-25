@@ -410,10 +410,11 @@
     "2026-11-27",
     "2026-12-04",
     "2026-12-11",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-25"
   ],
-  "input_cutoff": "2026-12-18",
-  "input_fingerprint": "19ddfd1c37d3e7e758f6eb5e6abc3f5edf91447b19be11bf27701d0ad21f11ea",
+  "input_cutoff": "2026-12-25",
+  "input_fingerprint": "92909c5f7b385531f3b5664f4540b127d5169a1413b37b179786048fc96088a4",
   "model_parameters": {
     "model": "ZL",
     "implementation": "cashflow-stopping-v2.3",
@@ -430,15 +431,15 @@
     "quote_basis": "full-price",
     "coupon_timing": "contractual-dates; next-simulation-observation"
   },
-  "output_sha256": "7153d2ddf38e1a46c3710622a67c10bd32f93ed5bb3e5e6634a75c46970eb728",
+  "output_sha256": "987ff90f048c1bce33bdafcb01e5087d86abd027a45a52585b17e4798c50a39c",
   "artifact_sha256": {
-    "ZL_Model_Prices.csv": "5f91a09ca9d6dc679342dc99fc7a0b3e6e873895af896e5a2bf144d65a1febab",
-    "ZL_Market_Prices.csv": "955ada2863b46852178576c6f602aaa3e2d900e758a93928236885d41af16cd3",
-    "ZL_Model_Deviation_Abs.csv": "4f6f4990caa0171e64b97d958edc9b109a1c5945a049c5cb4d0ccb1b8dd5031e",
-    "ZL_Model_Deviation_Pct.csv": "48540fcc8709ad5a734490eed1b724603334d46deeb1b6d36d2915cb521b4c56",
-    "ZL_Monte_Carlo_SE.csv": "c7e2ff2fbd2c45ac2dc8ed9a3b67c0b4c3d1393a0db7ac954bd75111f3a82987",
-    "ZL_Implied_Credit_Spread.csv": "daa9aed38a6232daf56fc3d36ea4394636699e5b5a474dffcf1e347fa0729ee5",
-    "ZL_Pricing_Coverage.csv": "71853edf97364a32c1331c20746d0869126e1fd81f601a6d11d51c17008ba4b0",
+    "ZL_Model_Prices.csv": "bdabc96518f67a324c0310067fc281a7cb7cd77dd56c318a786b2cb0a2dc4d86",
+    "ZL_Market_Prices.csv": "b42ec69d7e69dd799a98394fcf6657a8ba2a3a0f6f2cce93cf0290838c572c69",
+    "ZL_Model_Deviation_Abs.csv": "f21c4901fc1c43a663e8b6903aee8f29373b875d283943378cc67d83a97f761f",
+    "ZL_Model_Deviation_Pct.csv": "fb88150a383bf7595aa0f491c9467faf104c58bff4a9d3ed382da6a9cd8fc2fc",
+    "ZL_Monte_Carlo_SE.csv": "7a68afb1ea5310a27c4b85df6dcab1e2bba7deac64d8c3ad1dba9088ba184728",
+    "ZL_Implied_Credit_Spread.csv": "e2f3c1caa5c6c0b62e0eaf58c2dacba7b727e647fc33a0ceffa76e19c7e87c92",
+    "ZL_Pricing_Coverage.csv": "ec9cc90082143b1f5f72ba6b5a96adf10c3dcf6a804a2240eef190c721f63749",
     "ZL_Pricing_Issues.csv": "4266cd2183e891c34c03d6a41d4193f839bf52bb29dbce25b28974e662efcb16"
   },
   "limitations": [

@@ -1,0 +1,59 @@
+{
+  "source": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "cutoff": "2026-12-25",
+  "observed_at": "2026-12-25T17:29:43.846387+08:00",
+  "previous_cutoff": "2026-12-18",
+  "previous_observed_at": "2026-12-18T17:27:15.303874+08:00",
+  "changes": [
+    {
+      "ts_code": "113643.SH",
+      "previous": {
+        "SECURITY_CODE": "113643",
+        "SECUCODE": "113643.SH",
+        "SECURITY_NAME_ABBR": "风语转债",
+        "NOTICE_DATE_SH": "2026-12-16 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": 2.0
+      },
+      "current": {
+        "SECURITY_CODE": "113643",
+        "SECUCODE": "113643.SH",
+        "SECURITY_NAME_ABBR": "风语转债",
+        "NOTICE_DATE_SH": "2026-12-16 00:00:00",
+        "RECORD_DATE_SH": "2027-01-14 00:00:00",
+        "EXECUTE_PRICE_SH": 101.6219,
+        "EXECUTE_START_DATESH": "2027-01-15 00:00:00",
+        "DELIST_DATE": "2027-01-15 00:00:00",
+        "REDEEM_TYPE": 2.0
+      }
+    },
+    {
+      "ts_code": "123241.SZ",
+      "previous": {
+        "SECURITY_CODE": "123241",
+        "SECUCODE": "123241.SZ",
+        "SECURITY_NAME_ABBR": "欧通转债",
+        "NOTICE_DATE_SH": "2026-08-28 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": null
+      },
+      "current": {
+        "SECURITY_CODE": "123241",
+        "SECUCODE": "123241.SZ",
+        "SECURITY_NAME_ABBR": "欧通转债",
+        "NOTICE_DATE_SH": "2026-12-18 00:00:00",
+        "RECORD_DATE_SH": null,
+        "EXECUTE_PRICE_SH": null,
+        "EXECUTE_START_DATESH": null,
+        "DELIST_DATE": null,
+        "REDEEM_TYPE": null
+      }
+    }
+  ]
+}

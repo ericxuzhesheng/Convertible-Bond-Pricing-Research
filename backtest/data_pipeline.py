@@ -962,9 +962,14 @@ def fetch_yield_curve(start: str, end: str) -> pd.DataFrame:
         existing = pd.read_csv(RF_CACHE, index_col=0, parse_dates=True, float_precision="round_trip")
         existing = _normalize_yield_table(existing)
         last_date = existing.index.max()
+        # A late release must not backfill a curve absent at verified pricing time.
+        protected = latest_verified_cutoff(os.path.dirname(RF_CACHE))
+        if protected is not None and protected > last_date:
+            print(f"   保留已验证定价至 {protected.date()}，当时最新收益率为 {last_date.date()}")
+            last_date = protected
         end_ts    = pd.Timestamp(end)
         if last_date >= end_ts:
-            print(f"   利率缓存已到 {last_date.date()}，跳过拉取")
+            print(f"   无需新增收益率，最新观测为 {existing.index.max().date()}")
             return existing
         fetch_start = (last_date + pd.Timedelta(days=1)).strftime('%Y%m%d')
         print(f"   增量拉取利率: {fetch_start} → {end}")
@@ -991,29 +996,38 @@ def fetch_yield_curve(start: str, end: str) -> pd.DataFrame:
         if not yield_chunks:
             raise DataContractError("AkShare returned no government yield rows")
         df_yield = pd.concat(yield_chunks, ignore_index=True)
-        target = df_yield[df_yield['曲线名称'] == '中债国债收益率曲线'].copy()
-        target['日期'] = pd.to_datetime(target['日期'])
-        target = target.set_index('日期').sort_index()
-        tenor_cols = ['1年', '2年', '3年', '5年', '7年', '10年']
-        available  = [c for c in tenor_cols if c in target.columns]
-        yield_tbl  = target[available] / 100.0
-        yield_tbl.columns = [float(c.replace('年', '')) for c in available]
-        yield_tbl.index.name = None
-
-        if existing is not None:
-            yield_tbl = _merge_wide(existing, yield_tbl)
-        yield_tbl = _normalize_yield_table(yield_tbl)
-
-        yield_tbl.to_csv(RF_CACHE)
-        print(f"   利率曲线已更新: {yield_tbl.shape}")
-        return yield_tbl
-    except Exception as e:
+    except (requests.RequestException, OSError, DataContractError) as e:
         print(f"   利率拉取失败: {e}")
         if existing is not None:
             return existing
         raise DataContractError(
             "observed government yield curve is unavailable and no cache exists"
         ) from e
+
+    target = df_yield[df_yield['曲线名称'] == '中债国债收益率曲线'].copy()
+    target['日期'] = pd.to_datetime(target['日期'])
+    target = target.set_index('日期').sort_index().loc[pd.Timestamp(fetch_start):end_ts]
+    if target.empty:
+        if existing is None:
+            raise DataContractError("no observed government yields in requested range")
+        print(f"   暂无新增国债收益率，最新观测为 {existing.index.max().date()}")
+        return existing
+    tenor_cols = ['1年', '2年', '3年', '5年', '7年', '10年']
+    available = [c for c in tenor_cols if c in target.columns]
+    yield_tbl = target[available] / 100.0
+    yield_tbl.columns = [float(c.replace('年', '')) for c in available]
+    yield_tbl.index.name = None
+    if existing is not None:
+        yield_tbl = yield_tbl.reindex(columns=existing.columns)
+    if yield_tbl.index.has_duplicates or yield_tbl.isna().all(axis=1).any():
+        raise DataContractError("duplicate dates or missing government yield observations")
+    if existing is not None:
+        yield_tbl = pd.concat([existing, yield_tbl])
+    temp = f"{RF_CACHE}.tmp"
+    yield_tbl.to_csv(temp)
+    os.replace(temp, RF_CACHE)
+    print(f"   利率曲线已更新: {yield_tbl.shape}，最新观测为 {yield_tbl.index.max().date()}")
+    return yield_tbl
 
 
 # ==========================================

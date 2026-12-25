@@ -28,14 +28,14 @@ if (-not (Test-Path $batchFile)) {
     exit 1
 }
 
-# ── 触发器：每周五 16:30（本机时区应为北京时间） ─────────────────────────────
+# ── 触发器：每周五 20:30（本机时区应为北京时间） ─────────────────────────────
 # 若当周五为法定节假日，任务仍会触发；脚本本身会在无新数据时跳过 git 提交。
-if ((Get-TimeZone).Id -ne 'China Standard Time') { throw 'Set the intended local timezone before registering the 16:30 task.' }
+if ((Get-TimeZone).Id -ne 'China Standard Time') { throw 'Set the intended local timezone before registering the 20:30 task.' }
 & $launcher -PythonExe $PythonExe -CheckOnly
 if ($LASTEXITCODE -ne 0) { throw 'Weekly runtime preflight failed.' }
 $now = Get-Date
 $daysUntilFriday = ([int][DayOfWeek]::Friday - [int]$now.DayOfWeek + 7) % 7
-$firstRun = $now.Date.AddDays($daysUntilFriday).AddHours(16).AddMinutes(30)
+$firstRun = $now.Date.AddDays($daysUntilFriday).AddHours(20).AddMinutes(30)
 if ($firstRun -le $now) { $firstRun = $firstRun.AddDays(7) }
 # Explicit triggers provide catch-up even when RestartOnFailure does not fire.
 $triggers = foreach ($offset in 0..12) {
@@ -71,13 +71,13 @@ Register-ScheduledTask `
     -Action $action `
     -Settings $settings `
     -Principal $principal `
-    -Description "每周五16:30本地更新行情、四模型定价、策略、周报和README；验证通过才提交推送GitHub。" `
+    -Description "每周五20:30本地更新行情、四模型定价、策略、周报和README；验证通过才提交推送GitHub。" `
     -Force | Out-Null
 
 Write-Host ""
 Write-Host "任务注册成功！" -ForegroundColor Green
 Write-Host "  任务名称  : $taskName"
-Write-Host "  触发时间  : 周五 16:30 至周六 04:30，每小时一次，成功后跳过余下场次"
+Write-Host "  触发时间  : 周五 20:30 至周六 08:30，每小时一次，成功后跳过余下场次"
 Write-Host "  执行脚本  : $batchFile"
 Write-Host "  日志目录  : $logDir"
 Write-Host ""

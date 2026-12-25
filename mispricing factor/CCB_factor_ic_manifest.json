@@ -2,8 +2,8 @@
   "model": "CCB",
   "methodology_version": 1,
   "last_rebalance_date": "2026-11-27",
-  "last_return_date": "2026-12-18",
-  "history_sha256": "26dc8aa627ac1ddba5ec2570e91592c38daf9d4afa916e1b4fd902b25e145656",
+  "last_return_date": "2026-12-25",
+  "history_sha256": "af5f8e515213cffb6a18d111605e4ec9b12eb0dda5831a6176c7b26bd08f0ab5",
   "historical_columns": [
     "110030.SH",
     "110031.SH",

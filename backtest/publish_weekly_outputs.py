@@ -60,7 +60,9 @@ def main():
     else:
         print('No weekly output changes to commit')
     # Also retries a previous verified commit whose push was interrupted.
-    subprocess.run([*git, 'push', 'origin', 'main'], check=True)
+    # Buffer weekly packs locally so HTTPS can resend the request after a reset.
+    subprocess.run([*git, '-c', 'http.version=HTTP/1.1', '-c', 'http.postBuffer=134217728',
+                    'push', 'origin', 'main'], check=True)
 
 
 if __name__ == '__main__':
